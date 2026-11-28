@@ -820,6 +820,7 @@ strong {
 
 .hero-trust {
   margin: 1.5rem 0 0;
+  max-inline-size: none;
   font-size: 0.9375rem;
   color: var(--soft);
 }
