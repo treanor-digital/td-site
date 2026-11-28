@@ -1686,6 +1686,17 @@ strong {
   display: block;
 }
 
+.form-submit-error {
+  margin-block-start: 1rem;
+  font-size: 0.9375rem;
+  color: var(--td-error);
+}
+
+.form-submit-error a {
+  color: inherit;
+  text-decoration: underline;
+}
+
 .radio-fieldset {
   border: 0;
   padding: 0;
@@ -2762,7 +2773,7 @@ strong {
 
 @media (min-width: 62rem) {
   .exp-stats {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
@@ -2942,7 +2953,7 @@ strong {
 
 @media (min-width: 62rem) {
   .proof-stats {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 2rem;
   }
 }

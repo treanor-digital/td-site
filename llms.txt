@@ -16,9 +16,9 @@
 - [Focused Build Sprint](https://www.treanordigital.com/#how-we-work): Fixed-scope delivery for native apps, AI workflows, reporting dashboards, or web builds.
 - [Fractional Partner](https://www.treanordigital.com/#how-we-work): Ongoing embedded digital and technical leadership with no long-term lock-in.
 
-## Published Mobile Applications
+## Mobile applications (in development)
 
-- [ASE A-Series Certification Prep (iOS)](https://www.treanordigital.com/apps/ase-prep/): Native SwiftUI iOS study suite for automotive technicians preparing for ASE A1 through A9 certification exams, with Prometric-accurate timed mock exams, offline shop references, and StoreKit 2 one-time unlocks.
+- [ASE A-Series Certification Prep (iOS)](https://www.treanordigital.com/apps/ase-prep/): Native SwiftUI iOS study suite in development (coming to iPhone) for automotive technicians preparing for ASE A1 through A9 certification exams, with timed mock exams modeled on official question counts and time limits, offline shop references, and StoreKit 2 one-time unlocks.
 - [ASE Prep App Support & FAQ](https://www.treanordigital.com/apps/ase-prep/#support): Direct developer support and StoreKit purchase restoration guidance.
 
 ## Perspectives
@@ -29,7 +29,7 @@
 
 ## About, Policies & Contact
 
-- [Automotive & Enterprise Experience](https://www.treanordigital.com/about/#experience): Ten years as a developer and architect in Boston, then twenty years in Detroit automotive digital. Consulting clients include Ford (Ford Performance and Ford's aftermarket parts site), General Motors (digital marketing across its brands), La-Z-Boy and AstraZeneca. Currently Product Manager, Digital Marketing at DRiV, owning the websites for 11 aftermarket brands. Has led onshore and offshore teams of up to 30 people.
+- [Automotive & Enterprise Experience](https://www.treanordigital.com/about/#experience): Ten years as a developer and architect in Boston, then twenty years in Detroit automotive digital, leading digital work for automotive, consumer and enterprise brands, including pharmaceutical. Has led onshore and offshore teams of up to 30 people.
 - [About Kevin Treanor](https://www.treanordigital.com/about/): Founder bio, 30-year background in digital (20 in Detroit automotive), full career history, core capabilities, and direct contact details.
 - [Support](https://www.treanordigital.com/support/): App and client support for Treanor Digital LLC, including ASE A-Series Certification Prep. Email kevin.treanor@treanordigital.com or call 734.731.2864; replies within one business day.
 - [Privacy Policy](https://www.treanordigital.com/privacy/): Plain-language privacy policy covering treanordigital.com and Treanor Digital LLC mobile apps, including the [ASE Prep App Privacy Addendum](https://www.treanordigital.com/privacy/#ase-prep).

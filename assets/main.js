@@ -298,6 +298,26 @@
 
       if (!successBox) return;
 
+      // Shown only when the POST fails, so a lost lead never looks like a sent one
+      let submitError = null;
+      const showSubmitError = () => {
+        if (!submitError) {
+          submitError = document.createElement('p');
+          submitError.className = 'form-submit-error';
+          submitError.setAttribute('role', 'alert');
+          submitError.tabIndex = -1;
+          (submitBtn?.parentElement || form).appendChild(submitError);
+        }
+        submitError.innerHTML =
+          'Something went wrong and your message was not sent. Please email ' +
+          '<a href="mailto:kevin.treanor@treanordigital.com">kevin.treanor@treanordigital.com</a>.';
+        submitError.hidden = false;
+        submitError.focus();
+      };
+      const clearSubmitError = () => {
+        if (submitError) submitError.hidden = true;
+      };
+
       const fields = Array.from(form.querySelectorAll('input[data-error], textarea[data-error], select[data-error]'));
       const flagged = new WeakSet();
       const announced = new WeakSet();
@@ -407,24 +427,35 @@
           submitBtn.textContent = 'Sending...';
         }
 
+        clearSubmitError();
+        let sent = false;
         try {
           if (window.location.protocol.startsWith('http')) {
-            await fetch(form.getAttribute('action') || '/', {
+            const res = await fetch(form.getAttribute('action') || '/', {
               method: 'POST',
               headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
               body: new URLSearchParams(new FormData(form)).toString(),
             });
+            if (!res.ok) throw new Error('Form POST failed: ' + res.status);
           }
-        } catch {
-          // Local preview falls through cleanly to confirmation state
+          // file:// local preview has no server, so it falls through to the confirmation state
+          sent = true;
+        } catch (err) {
+          showSubmitError();
         } finally {
-          form.hidden = true;
-          successBox.hidden = false;
           if (submitBtn) {
             submitBtn.disabled = false;
             submitBtn.textContent = defaultSubmitText;
           }
+        }
+
+        if (sent) {
+          form.hidden = true;
+          successBox.hidden = false;
           successBox.focus();
+          document.dispatchEvent(
+            new CustomEvent('td:form-success', { detail: { formName: form.getAttribute('name') || '' } })
+          );
         }
       });
 
@@ -440,6 +471,7 @@
           linkError(el, false);
         });
         announcer.textContent = '';
+        clearSubmitError();
         successBox.hidden = true;
         form.hidden = false;
         fields[0]?.focus();
