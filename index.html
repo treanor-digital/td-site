@@ -33,7 +33,7 @@
 
   <link rel="stylesheet" href="./assets/style.css" />
 
-  <!-- Structured Data: Linked @graph (WebSite + Organization + Person + WebPage + FAQPage) -->
+  <!-- Structured Data: Linked @graph (WebSite + Organization + Person + WebPage) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -196,68 +196,6 @@
         "isPartOf": { "@id": "https://www.treanordigital.com/#website" },
         "about": { "@id": "https://www.treanordigital.com/#org" },
         "primaryImageOfPage": "https://www.treanordigital.com/og-td-small-business.jpg"
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://www.treanordigital.com/#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Who do you work with?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Small and growing U.S. businesses that do not have a dedicated marketing team and are not a fit for a large agency. I work remotely nationwide. I'm based in Monroe, Michigan (Eastern Time) and can meet in person with Southeast Michigan clients."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What does a project cost?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "A Site & Growth Audit starts at $1,500. A marketing website starts at $4,500. Ongoing marketing help starts at $1,500 a month. I also offer a free Site & AI Search Report if you want a first look before you spend anything. You get a fixed quote before work begins."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How long does a project take?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The free report takes five business days. A Site & Growth Audit takes about a week, an AI integration sprint one to three weeks, and a 5 to 8 page marketing website three to six weeks. Ongoing Marketing Partner work runs month to month."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What is Generative Engine Optimization (GEO)?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Generative Engine Optimization (GEO) is the practice of structuring your website, schema markup, and published expertise so AI assistants like ChatGPT, Claude, Perplexity, and Google AI Overviews accurately understand, trust, and cite your business when buyers ask for recommendations."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How is AEO different from traditional SEO?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Traditional SEO focuses on ranking pages in blue-link search results. Answer Engine Optimization (AEO) focuses on clear, structured answers (concise headings, direct definitions, clean schema, and verifiable entity signals) so search engines and voice or AI tools can extract and surface your answer directly."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What is included in the Free Site & AI Search Report?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "You receive a prioritized review of your site's design, messaging clarity, technical SEO, and current visibility across major AI search platforms. I deliver the written findings within five business days, and you keep the entire report with zero obligation."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Do you only work with Michigan businesses?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Treanor Digital is remote-first and works with companies across the United States by video, email, and shared documents. I'm based in Monroe, Michigan (Eastern Time) and am happy to meet in person with Southeast Michigan clients."
-            }
-          }
-        ]
       }
     ]
   }
@@ -338,42 +276,51 @@
   </header>
 
   <main>
-    <!-- 01 · HERO (ATELIER NOIR COVER) -->
+    <!-- 01 · HERO (EXTENDED FULL-BLEED PHOTO) -->
     <section id="top" class="band-noir hero hero-exo" data-parallax-wrapper>
-      <picture class="hero-media parallax-layer" data-parallax-from="0" data-parallax-to="64">
-        <source type="image/webp" srcset="./assets/images/hero-corridor-1200.webp 1200w, ./assets/images/hero-corridor-2400.webp 2400w" sizes="100vw" />
-        <img src="./assets/images/hero-corridor-1200.jpg" alt="" width="1200" height="800" fetchpriority="high" decoding="async" />
+      <picture class="hero-media parallax-layer" data-parallax-from="-24" data-parallax-to="88">
+        <source type="image/webp" srcset="./assets/images/_preview/hero-superhero-preview-1200.webp 1200w, ./assets/images/_preview/hero-superhero-preview-2400.webp 2400w" sizes="100vw" />
+        <img src="./assets/images/_preview/hero-superhero-preview-1200.jpg" alt="" width="1200" height="801" fetchpriority="high" decoding="async" />
       </picture>
-      <div class="hero-scrim" aria-hidden="true"></div>
 
       <div class="container hero-content">
-        <p class="eyebrow">Digital marketing consulting · Remote, serving U.S. clients</p>
-        <h1 id="main-content" tabindex="-1">Senior digital marketing, <em>without the agency overhead.</em></h1>
-        <p class="lead hero-lead">
-          I'm Kevin Treanor. I help companies that don't have an in-house marketing team get found in Google and AI search, improve their websites, and put practical AI to work. You work with me directly, from first call to results.
-        </p>
-        <div class="hero-foot">
-          <div class="hero-actions">
-            <a href="./seo-aeo-geo-audit/" class="btn btn-primary">Get a free Site &amp; AI Search Report</a>
-            <a href="https://calendar.app.google/w92oda354qmZFzJM7" target="_blank" rel="noopener noreferrer" class="btn btn-text">Book a 20-minute call</a>
-          </div>
+        <div class="hero-opening">
+          <p class="hero-intro">
+            I'm Kevin Treanor. Growing companies shouldn't have to settle for second-tier digital work.
+          </p>
+          <h1 id="main-content" tabindex="-1">Senior digital marketing, <em>without the agency overhead.</em></h1>
+          <p class="hero-scroll" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 14 14" focusable="false">
+              <path d="M7 1v11.5M2.5 8 7 12.5 11.5 8" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Scroll to explore</span>
+          </p>
+        </div>
+
+        <div class="hero-body">
+          <p class="lead hero-lead">
+            Treanor Digital levels the playing field with full-service digital marketing, web development, and practical AI under one roof, with one senior partner from first call to results.
+          </p>
           <div class="hero-aside">
             <span class="photo-credit">Photo: Paul Hanaoka on Unsplash</span>
           </div>
         </div>
-        <p class="hero-trust">Projects start at $1,500 · Websites start at $4,500 · Monthly help starts at $1,500 · I&nbsp;reply within one business day</p>
       </div>
     </section>
 
-    <!-- CREDENTIALS STRIP -->
-    <section class="credentials-strip proof-strip" aria-label="Experience at a glance">
-      <div class="container">
-        <ul class="proof-stats" role="list">
-          <li><span class="proof-num">30</span><span class="proof-label">Years of senior digital experience</span></li>
-          <li><span class="proof-num">5</span><span class="proof-label">Business days to your free written report</span></li>
-          <li><span class="proof-num">1</span><span class="proof-label">Person on every call, plan, and line of code</span></li>
+    <!-- ACTION & STARTING RATES STRIP -->
+    <section class="band-noir hero-action-strip" aria-label="Book a call and starting rates">
+      <div class="container hero-strip-inner">
+        <div class="hero-strip-cta">
+          <a href="https://calendar.app.google/w92oda354qmZFzJM7" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Book a 20-minute call</a>
+          <p class="hero-strip-reply">I reply within one business day · Fixed quote before work begins</p>
+        </div>
+
+        <ul class="hero-strip-rates" role="list">
+          <li><span class="rate-label">Projects</span><span class="rate-value">From $1,500</span></li>
+          <li><span class="rate-label">Websites</span><span class="rate-value">From $4,500</span></li>
+          <li><span class="rate-label">Monthly</span><span class="rate-value">From $1,500</span></li>
         </ul>
-        <a href="./about/#experience" class="link-cta proof-link proof-link-solo">See the full background &rarr;</a>
       </div>
     </section>
 
@@ -393,7 +340,7 @@
 
         <div class="service-rows">
           <article class="service-row reveal-item">
-            <span class="row-num" aria-hidden="true">01</span>
+            <span class="row-square row-square-blue" aria-hidden="true"></span>
             <h3><a href="./services/ai-consulting/">AI Strategy &amp; Implementation</a></h3>
             <div class="row-body">
               <p class="service-desc">Audits, custom Claude and language-model tools, automation and team training. AI-native, not AI-obsessed.</p>
@@ -402,7 +349,7 @@
           </article>
 
           <article class="service-row reveal-item">
-            <span class="row-num" aria-hidden="true">02</span>
+            <span class="row-square row-square-yellow" aria-hidden="true"></span>
             <h3><a href="./services/digital-marketing/">Digital Marketing &amp; Brand Intelligence</a></h3>
             <div class="row-body">
               <p class="service-desc">Acquisition, SEO, AEO and GEO programs, and reporting that shows what's working and where to invest next.</p>
@@ -411,7 +358,7 @@
           </article>
 
           <article class="service-row reveal-item">
-            <span class="row-num" aria-hidden="true">03</span>
+            <span class="row-square row-square-green" aria-hidden="true"></span>
             <h3><a href="./services/ios-app-development/">Mobile App Development</a></h3>
             <div class="row-body">
               <p class="service-desc">Native SwiftUI apps, StoreKit 2 purchases and offline-ready data, from architecture to App Store.</p>
@@ -420,7 +367,7 @@
           </article>
 
           <article class="service-row reveal-item">
-            <span class="row-num" aria-hidden="true">04</span>
+            <span class="row-square row-square-ink" aria-hidden="true"></span>
             <h3><a href="./services/web-technology-consulting/">Web &amp; Technology Consulting</a></h3>
             <div class="row-body">
               <p class="service-desc">Websites, AEM and CMS architecture, stack integrations and dev team leadership.</p>
@@ -431,8 +378,8 @@
       </div>
     </section>
 
-    <!-- 03 · SELECTED WORK (PRODUCT IN DEVELOPMENT + ARCHITECTURE SAMPLE) -->
-    <section id="work" class="band-chalk section">
+    <!-- 03 · SELECTED WORK (HIDDEN FOR NOW; REMOVE hidden ATTRIBUTE TO RESTORE) -->
+    <section id="work" class="band-chalk section" hidden>
       <div class="container">
         <div class="display-header display-header-indent reveal-item">
           <p class="display-word" aria-hidden="true">Work</p>
@@ -531,19 +478,25 @@
     <!-- FREE REPORT · SIGNATURE MOMENT -->
     <section id="report" class="band-noir section report-band" aria-labelledby="report-heading">
       <div class="container">
-        <p class="eyebrow">Free · 5 Business Days</p>
-        <h2 id="report-heading" class="visually-hidden">Free Site &amp; AI Search Report</h2>
-        <div class="report-stage reveal-item">
-          <span class="report-word" aria-hidden="true">Free</span>
+        <div class="report-stage">
           <div class="report-card">
             <div class="report-card-label">Preview · AI search answer</div>
             <p class="report-card-q">&ldquo;Who can help a small business show up in AI search?&rdquo;</p>
             <p class="report-card-a">Is your business in the answer? The report shows how ChatGPT, Perplexity and Google describe you today, and what to fix.</p>
           </div>
-          <span class="report-word" aria-hidden="true">Report</span>
+
+          <div class="report-right">
+            <p class="eyebrow report-eyebrow">Free · 5 Business Days</p>
+            <h2 id="report-heading" class="report-title">
+              <span class="report-word report-word-left">Free</span>
+              <span class="report-word report-word-right">Report</span>
+            </h2>
+            <div class="report-copy">
+              <p class="report-lead">A review of your site's design, copy and SEO alongside AI search visibility, with prioritized written findings you keep either way.</p>
+              <a href="./seo-aeo-geo-audit/" class="btn btn-primary">Request Your Free Report</a>
+            </div>
+          </div>
         </div>
-        <p class="report-lead">A review of your site's design, copy and SEO alongside AI search visibility, with prioritized written findings you keep either way.</p>
-        <a href="./seo-aeo-geo-audit/" class="btn btn-primary">Request Your Free Report</a>
       </div>
     </section>
 
@@ -594,20 +547,6 @@
             </a>
           </article>
         </div>
-
-        <div class="pricing-lines reveal-item" aria-labelledby="pricing-heading">
-          <h3 id="pricing-heading">Starting prices</h3>
-          <ul role="list">
-            <li><span>Free Site &amp; AI Search Report</span><span>$0</span></li>
-            <li><span>Site &amp; Growth Audit</span><span>Starts at $1,500</span></li>
-            <li><span>Website build or redesign</span><span>Starts at $4,500</span></li>
-            <li><span>AI integration sprint</span><span>Starts at $2,500</span></li>
-            <li><span>Marketing Partner, month to month</span><span>Starts at $1,500/month</span></li>
-            <li><span>Hourly consulting</span><span>$150/hour</span></li>
-            <li><span>Website care (optional; covered in Marketing Partner)</span><span>$250 to $400/month</span></li>
-          </ul>
-          <p class="pricing-note">Every project gets a fixed quote before work begins.</p>
-        </div>
       </div>
     </section>
 
@@ -631,7 +570,7 @@
             </div>
           </div>
 
-          <figure class="about-figure reveal-item">
+          <figure class="about-figure">
             <picture>
               <source type="image/webp" srcset="./assets/images/workspace-desk-800.webp 800w, ./assets/images/workspace-desk-1600.webp 1600w" sizes="(min-width: 62rem) 62vw, 100vw" />
               <img src="./assets/images/workspace-desk-1600.jpg" alt="A lamp-lit desk with a monitor, laptop and notebook in a dark room" width="1600" height="1096" loading="lazy" decoding="async" />
@@ -642,262 +581,145 @@
       </div>
     </section>
 
-    <!-- 06 · COMMON QUESTIONS (AEO / VISIBLE FAQ) -->
-    <section id="faq" class="band-chalk section">
-      <div class="container split-layout">
-        <div class="reveal-item">
-          <p class="eyebrow">Common Questions</p>
-          <h2>Straight answers before <em>we talk.</em></h2>
-          <p class="lead">
-            Plain definitions of AI search visibility, how the free report works, and where I work with clients.
-          </p>
-        </div>
-
-        <div class="faq-accordion reveal-item">
-          <details>
-            <summary>Who do you work with?</summary>
-            <div class="faq-answer">
-              <p>Small and growing U.S. businesses that do not have a dedicated marketing team and are not a fit for a large agency. I work remotely nationwide. I'm based in Monroe, Michigan (Eastern Time) and can meet in person with Southeast Michigan clients.</p>
-            </div>
-          </details>
-
-          <details>
-            <summary>What does a project cost?</summary>
-            <div class="faq-answer">
-              <p>A Site &amp; Growth Audit starts at $1,500. A marketing website starts at $4,500. Ongoing marketing help starts at $1,500 a month. I also offer a free Site &amp; AI Search Report if you want a first look before you spend anything. You get a fixed quote before work begins.</p>
-            </div>
-          </details>
-
-          <details>
-            <summary>How long does a project take?</summary>
-            <div class="faq-answer">
-              <p>The free report takes five business days. A Site &amp; Growth Audit takes about a week, an AI integration sprint one to three weeks, and a 5 to 8 page marketing website three to six weeks. Ongoing Marketing Partner work runs month to month.</p>
-            </div>
-          </details>
-
-          <details>
-            <summary>What is Generative Engine Optimization (GEO)?</summary>
-            <div class="faq-answer">
-              <p>Generative Engine Optimization (GEO) is the practice of structuring your website, schema markup, and published expertise so AI assistants like ChatGPT, Claude, Perplexity, and Google AI Overviews accurately understand, trust, and cite your business when buyers ask for recommendations.</p>
-            </div>
-          </details>
-
-          <details>
-            <summary>How is AEO different from traditional SEO?</summary>
-            <div class="faq-answer">
-              <p>Traditional SEO focuses on ranking pages in blue-link search results. Answer Engine Optimization (AEO) focuses on clear, structured answers (concise headings, direct definitions, clean schema, and verifiable entity signals) so search engines and voice or AI tools can extract and surface your answer directly.</p>
-            </div>
-          </details>
-
-          <details>
-            <summary>What is included in the Free Site &amp; AI Search Report?</summary>
-            <div class="faq-answer">
-              <p>You receive a prioritized review of your site's design, messaging clarity, technical SEO, and current visibility across major AI search platforms. I deliver the written findings within five business days, and you keep the entire report with zero obligation.</p>
-            </div>
-          </details>
-
-          <details>
-            <summary>Do you only work with Michigan businesses?</summary>
-            <div class="faq-answer">
-              <p>No. Treanor Digital is remote-first and works with companies across the United States by video, email, and shared documents. I'm based in Monroe, Michigan (Eastern Time) and am happy to meet in person with Southeast Michigan clients.</p>
-            </div>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- 07 · CONTACT -->
+    <!-- 06 · CONTACT (DIRECT PATHWAYS) -->
     <section id="contact" class="band-chalk section">
       <div class="container split-layout">
         <div class="reveal-item">
           <p class="eyebrow">Contact</p>
           <h2>Tell me what you're <em>working on.</em></h2>
           <p class="lead">
-            Share what you are building, fixing, or evaluating, or drop your URL for a free Site &amp; AI Search Report. I reply personally by email within one business day.
+            No contact-form black holes or sales queues. Pick whichever way is easiest for you, and I will reply personally within one business day.
           </p>
 
-          <div class="btn-row" style="margin-block-start:1.5rem;">
-            <a href="https://calendar.app.google/w92oda354qmZFzJM7" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-              Book a 20-Min Intro Call &rarr;
+          <div class="btn-row" style="margin-block-start:1.75rem;">
+            <a href="https://calendar.app.google/w92oda354qmZFzJM7" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              Book a 20-minute call &nearr;
             </a>
           </div>
 
-          <div class="contact-details">
-            <a href="mailto:kevin.treanor@treanordigital.com">kevin.treanor@treanordigital.com</a>
-            <a href="tel:+17347312864">734.731.2864</a>
-            <a href="https://www.linkedin.com/in/kevin-m-treanor/" target="_blank" rel="noopener noreferrer me">LinkedIn Profile &rarr;</a>
-            <address class="contact-locations">
-              Monroe, MI 48162<br />
-              Serving U.S. clients remotely
-            </address>
-          </div>
+          <address class="contact-locations" style="margin-block-start:1.75rem;">
+            Monroe, MI 48162 · Serving U.S. clients remotely (Eastern Time)
+          </address>
         </div>
 
-        <div class="contact-form-panel reveal-item">
-          <div id="formSuccess" class="form-success" role="status" aria-live="polite" tabindex="-1" hidden>
-            <h3>Message sent.</h3>
-            <p>
-              Thanks for reaching out. I will review your note and get back to you personally by email within one business day.
-            </p>
-            <button type="button" id="formReset" class="btn btn-secondary">Send Another Inquiry</button>
-          </div>
-
-          <form id="contactForm" name="contact" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" aria-labelledby="contact-form-heading" novalidate>
-            <h3 id="contact-form-heading" class="visually-hidden">Project inquiry form</h3>
-            <input type="hidden" name="form-name" value="contact" />
-            <div class="visually-hidden" aria-hidden="true">
-              <label for="botField">Leave this field empty</label>
-              <input id="botField" name="bot-field" tabindex="-1" autocomplete="off" />
-            </div>
-
-            <div class="form-field">
-              <label for="fullName">Full Name <span aria-hidden="true">*</span></label>
-              <input
-                id="fullName"
-                name="fullName"
-                type="text"
-                autocomplete="name"
-                enterkeyhint="next"
-                required
-                data-error="fullNameError"
-              />
-              <span id="fullNameError" class="field-error">Please enter your full name.</span>
-            </div>
-
-            <div class="form-field">
-              <label for="email">Work Email <span aria-hidden="true">*</span></label>
-              <input
-                id="email"
-                name="email"
-                type="email"
-                autocomplete="email"
-                autocorrect="off"
-                autocapitalize="none"
-                spellcheck="false"
-                enterkeyhint="next"
-                required
-                data-error="emailError"
-              />
-              <span id="emailError" class="field-error">Please enter a valid work email address.</span>
-            </div>
-
-            <div class="form-field">
-              <label for="company">Company (Optional)</label>
-              <input
-                id="company"
-                name="company"
-                type="text"
-                autocomplete="organization"
-                enterkeyhint="next"
-              />
-            </div>
-
-            <div class="form-field">
-              <label for="websiteUrl">Website URL (Optional, for Free Report)</label>
-              <input
-                id="websiteUrl"
-                name="websiteUrl"
-                type="url"
-                inputmode="url"
-                autocomplete="url"
-                placeholder="https://yourcompany.com"
-                enterkeyhint="next"
-              />
-            </div>
-
-            <fieldset class="radio-fieldset">
-              <legend>I'm interested in</legend>
-              <div class="radio-grid">
-                <div class="radio-option">
-                  <input id="svc-analysis" type="radio" name="service" value="Free Site & AI Search Report" checked />
-                  <label for="svc-analysis">Free Site &amp; AI Search Report</label>
-                </div>
-                <div class="radio-option">
-                  <input id="svc-sprint" type="radio" name="service" value="Focused Build Sprint (AI, Web, or iOS)" data-show-qual />
-                  <label for="svc-sprint">Focused Build Sprint</label>
-                </div>
-                <div class="radio-option">
-                  <input id="svc-advisory" type="radio" name="service" value="Marketing Partner (monthly)" data-show-qual />
-                  <label for="svc-advisory">Marketing Partner (monthly)</label>
-                </div>
-                <div class="radio-option">
-                  <input id="svc-other" type="radio" name="service" value="General Inquiry" />
-                  <label for="svc-other">General Inquiry</label>
-                </div>
+        <div class="contact-channels reveal-item">
+          <ul class="channel-list" role="list">
+            <li class="channel-row">
+              <div class="channel-copy">
+                <span class="channel-label channel-label-signal">Zero commitment · 5 business days</span>
+                <a href="./seo-aeo-geo-audit/" class="channel-title">Free Site &amp; AI Search Report</a>
+                <p class="channel-desc">Written review of your site, SEO, and AI visibility you keep either way.</p>
               </div>
-            </fieldset>
-
-            <div id="projectQualFields" class="conditional-fields" hidden>
-              <div class="form-field">
-                <label for="timeline">Target Timeline (Optional)</label>
-                <select id="timeline" name="timeline">
-                  <option value="">Select timeline...</option>
-                  <option value="Immediate (Next 30 days)">Immediate (Next 30 days)</option>
-                  <option value="1 to 3 months">1 to 3 months</option>
-                  <option value="3 to 6 months">3 to 6 months</option>
-                  <option value="Just exploring">Just exploring</option>
-                </select>
+              <div class="channel-actions">
+                <a href="./seo-aeo-geo-audit/" class="channel-pill">Request report &rarr;</a>
               </div>
+            </li>
 
-              <div class="form-field">
-                <label for="budget">Estimated Budget (Optional)</label>
-                <select id="budget" name="budget">
-                  <option value="">Select budget range...</option>
-                  <option value="under-2500">Under $2,500</option>
-                  <option value="2500-5000">$2,500–$5,000</option>
-                  <option value="5000-10000">$5,000–$10,000</option>
-                  <option value="10000-plus">$10,000+</option>
-                  <option value="monthly-retainer">Monthly retainer ($1,500+/month)</option>
-                </select>
+            <li class="channel-row">
+              <div class="channel-copy">
+                <span class="channel-label">Direct email</span>
+                <a href="mailto:kevin.treanor@treanordigital.com?subject=Working%20with%20Treanor%20Digital" class="channel-title">kevin.treanor@treanordigital.com</a>
+                <p class="channel-desc">Best for project details, site links, or quick questions.</p>
               </div>
-            </div>
+              <div class="channel-actions">
+                <button type="button" class="channel-pill" data-copy-text="kevin.treanor@treanordigital.com">Copy</button>
+                <a href="mailto:kevin.treanor@treanordigital.com?subject=Working%20with%20Treanor%20Digital" class="channel-link">Email &nearr;</a>
+              </div>
+            </li>
 
-            <div class="form-field">
-              <label for="message">What are you working on? <span aria-hidden="true">*</span></label>
-              <textarea
-                id="message"
-                name="message"
-                rows="4"
-                minlength="5"
-                enterkeyhint="send"
-                required
-                data-error="messageError"
-              ></textarea>
-              <span id="messageError" class="field-error">Please share a brief note about what you are trying to accomplish.</span>
-            </div>
+            <li class="channel-row">
+              <div class="channel-copy">
+                <span class="channel-label">Phone or text</span>
+                <a href="tel:+17347312864" class="channel-title">734.731.2864</a>
+                <p class="channel-desc">Call directly or send a quick text during Eastern Time business hours.</p>
+              </div>
+              <div class="channel-actions">
+                <a href="tel:+17347312864" class="channel-pill">Call</a>
+                <a href="sms:+17347312864" class="channel-link">Text</a>
+              </div>
+            </li>
 
-            <button type="submit" id="submitBtn" class="btn btn-primary btn-full">
-              Send to Kevin &rarr;
-            </button>
-          </form>
+            <li class="channel-row">
+              <div class="channel-copy">
+                <span class="channel-label">Direct message</span>
+                <a href="https://www.linkedin.com/in/kevin-m-treanor/" target="_blank" rel="noopener noreferrer me" class="channel-title">LinkedIn</a>
+                <p class="channel-desc">Connect or send a message directly on LinkedIn.</p>
+              </div>
+              <div class="channel-actions">
+                <a href="https://www.linkedin.com/in/kevin-m-treanor/" target="_blank" rel="noopener noreferrer me" class="channel-pill">Profile &nearr;</a>
+              </div>
+            </li>
+          </ul>
+          <span class="visually-hidden" role="status" aria-live="polite" id="copyStatus"></span>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="band-noir site-footer">
-    <div class="container footer-inner">
-      <a href="#top" class="brand-link footer-brand" aria-label="Treanor Digital Back to top">
-        <svg class="td-mark brand-mark" width="26" height="26" viewBox="0 0 30 30" aria-hidden="true">
-          <rect class="td-mark-square" x="2" y="2" width="3.2" height="3.2"/>
-          <path class="td-mark-letters" pathLength="100" d="M5 9h11M10.5 9v14M16 9h3a7 7 0 0 1 0 14h-3z"/>
-        </svg>
-        <span class="brand-wordmark">treanor <span>digital</span></span>
-      </a>
+  <footer class="td-footer band-noir site-footer">
+    <picture class="td-footer__art td-footer__photo" aria-hidden="true">
+      <source type="image/avif" srcset="./assets/images/_preview/footer-photo-preview.avif" />
+      <img
+        src="./assets/images/_preview/footer-photo-preview-1400.jpg"
+        alt=""
+        width="1400"
+        height="788"
+        loading="lazy"
+        decoding="async"
+      />
+    </picture>
 
-      <nav class="footer-nav" aria-label="Footer">
-        <a href="./apps/ase-prep/">Apps</a>
-        <a href="./perspectives/">Perspectives</a>
-        <a href="./about/">About</a>
-        <a href="./support/">Support</a>
-        <a href="./privacy/">Privacy Policy</a>
-        <a href="./seo-aeo-geo-audit/" class="footer-cta">Free Report</a>
-      </nav>
+    <div class="container td-footer__shell">
+      <div class="td-footer__main">
+        <h2 class="td-footer__headline">Every hero<br />has an origin story.</h2>
+        <p class="lead td-footer__sub">
+          I want to put my experience and skills to work for what you're building. Let's write the next chapter together.
+        </p>
+        <a href="./seo-aeo-geo-audit/" class="link-cta td-footer__cta">
+          <span>Get your free Site &amp; AI Search Report</span>
+          <span class="td-footer__cta-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
 
-      <div class="footer-meta">
-        <span>&copy; <span id="year">2026</span> Treanor Digital LLC</span>
-        <a href="https://www.linkedin.com/in/kevin-m-treanor/" target="_blank" rel="noopener noreferrer me">LinkedIn</a>
-        <span>Monroe, MI 48162</span>
+      <div class="td-footer__bottom">
+        <div class="td-footer__legal">
+          <span>&copy; <span id="year">2026</span> Treanor Digital LLC</span>
+          <span>Monroe, MI 48162</span>
+        </div>
+
+        <nav class="td-footer__cols" aria-label="Footer">
+          <div class="td-footer__col">
+            <p class="td-footer__col-label" id="footer-explore">Explore</p>
+            <ul role="list" aria-labelledby="footer-explore">
+              <li><a href="./apps/ase-prep/">Apps</a></li>
+              <li><a href="./perspectives/">Perspectives</a></li>
+              <li><a href="./about/">About</a></li>
+            </ul>
+          </div>
+
+          <div class="td-footer__col">
+            <p class="td-footer__col-label" id="footer-help">Help</p>
+            <ul role="list" aria-labelledby="footer-help">
+              <li><a href="./support/">Support</a></li>
+              <li><a href="./privacy/">Privacy Policy</a></li>
+            </ul>
+          </div>
+
+          <div class="td-footer__col">
+            <p class="td-footer__col-label" id="footer-start">Start</p>
+            <ul role="list" aria-labelledby="footer-start">
+              <li><a href="./seo-aeo-geo-audit/" class="td-footer__link-cta">Free Report</a></li>
+              <li><a href="https://www.linkedin.com/in/kevin-m-treanor/" target="_blank" rel="noopener noreferrer me">LinkedIn</a></li>
+            </ul>
+          </div>
+        </nav>
+
+        <div class="td-footer__utils">
+          <a href="#top" class="td-footer__top">
+            <span>Back to top</span>
+            <span aria-hidden="true">&uarr;</span>
+          </a>
+        </div>
       </div>
     </div>
   </footer>

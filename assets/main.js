@@ -131,6 +131,32 @@
     });
   });
 
+  /* One-click copy helper for direct contact channels */
+  const copyStatus = document.getElementById('copyStatus');
+  document.querySelectorAll('[data-copy-text]').forEach((btn) => {
+    const defaultLabel = btn.textContent.trim();
+    let resetTimer;
+    btn.addEventListener('click', async () => {
+      const text = btn.getAttribute('data-copy-text') || '';
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = 'Copied';
+        btn.classList.add('is-copied');
+        if (copyStatus) copyStatus.textContent = `${text} copied to clipboard.`;
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => {
+          btn.textContent = defaultLabel;
+          btn.classList.remove('is-copied');
+          if (copyStatus) copyStatus.textContent = '';
+        }, 2200);
+      } catch {
+        // Clipboard unavailable (e.g. insecure context); fall back to mailto link beside it
+        btn.textContent = 'Select & copy';
+      }
+    });
+  });
+
   /* ========================================================================
      4. Scroll-Driven Animations Fallbacks
         Only runs when native CSS scroll-driven animations are absent and the
@@ -211,6 +237,85 @@
       );
 
       wrappers.forEach((w) => parallaxObserver.observe(w));
+
+      // Experimental: Free Report scroll choreography fallback (isolated for easy rollback)
+      const reportBand = document.querySelector('.report-band');
+      const reportLeft = reportBand?.querySelector('.report-word-left');
+      const reportRight = reportBand?.querySelector('.report-word-right');
+      const reportCard = reportBand?.querySelector('.report-card');
+      const reportEyebrow = reportBand?.querySelector('.report-eyebrow');
+      const reportCopy = reportBand?.querySelector('.report-copy');
+      const wideQuery = window.matchMedia('(min-width: 62rem)');
+
+      if (reportBand && reportLeft && reportRight && reportCard) {
+        let reportTicking = false;
+        let reportActive = false;
+
+        const resetReport = () => {
+          [reportLeft, reportRight, reportCard, reportEyebrow, reportCopy].forEach((el) => {
+            if (!el) return;
+            el.style.transform = '';
+            el.style.opacity = '';
+          });
+        };
+
+        const updateReport = () => {
+          reportTicking = false;
+          if (!wideQuery.matches) {
+            resetReport();
+            return;
+          }
+          const rect = reportBand.getBoundingClientRect();
+          const vh = window.innerHeight;
+          const vw = window.innerWidth;
+          // Mirrors entry 14% cover 52%
+          const startY = vh * 0.86;
+          const endY = vh * 0.48 - rect.height * 0.52;
+          const p = Math.min(1, Math.max(0, (startY - rect.top) / Math.max(1, startY - endY)));
+          const inv = 1 - p;
+
+          const cardX = Math.min(304, Math.max(192, vw * 0.21)) * inv;
+          const leftX = -Math.min(512, Math.max(272, vw * 0.34)) * inv;
+          const rightX = Math.min(144, Math.max(64, vw * 0.09)) * inv;
+          const wordY = 40 * inv;
+
+          reportCard.style.transform = `translate3d(${cardX.toFixed(1)}px, 0, 0)`;
+          reportLeft.style.transform = `translate3d(${leftX.toFixed(1)}px, ${wordY.toFixed(1)}px, 0)`;
+          reportRight.style.transform = `translate3d(${rightX.toFixed(1)}px, ${wordY.toFixed(1)}px, 0)`;
+
+          const copyP = Math.min(1, Math.max(0, (p - 0.32) / 0.68));
+          const copyY = 56 * (1 - copyP);
+          [reportEyebrow, reportCopy].forEach((el) => {
+            if (!el) return;
+            el.style.opacity = copyP.toFixed(3);
+            el.style.transform = `translate3d(0, ${copyY.toFixed(1)}px, 0)`;
+          });
+        };
+
+        const onReportScroll = () => {
+          if (!reportTicking) {
+            reportTicking = true;
+            requestAnimationFrame(updateReport);
+          }
+        };
+
+        const reportObserver = new IntersectionObserver(
+          (entries) => {
+            reportActive = Boolean(entries[0]?.isIntersecting);
+            if (reportActive) {
+              window.addEventListener('scroll', onReportScroll, { passive: true });
+              updateReport();
+            } else {
+              window.removeEventListener('scroll', onReportScroll);
+            }
+          },
+          { threshold: 0 }
+        );
+        reportObserver.observe(reportBand);
+        window.addEventListener('resize', () => {
+          if (reportActive) onReportScroll();
+        });
+      }
 
       // Entry reveal fallback
       const reveals = document.querySelectorAll('.reveal-item');
