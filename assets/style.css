@@ -3202,3 +3202,128 @@ strong {
 .proof-link-solo {
   margin-block-start: clamp(1.75rem, 3vw, 2.5rem);
 }
+
+/* ==========================================================================
+   Hero to proof strip: one continuous dark band, instrument-scale rail
+   The hero image fades fully into --ink so the strip reads as the hero's
+   foot. The three tiles hang off a single tick-marked rail (a Braun-style
+   instrument scale) with a signal square at each reading, instead of a
+   separate rule above each tile.
+   ========================================================================== */
+
+.hero-exo {
+  background: var(--ink);
+  padding-block-end: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.hero-exo .hero-scrim {
+  background:
+    linear-gradient(rgba(16, 17, 20, 0) 30%, rgba(16, 17, 20, 0.9) 82%, var(--ink) 100%),
+    rgba(12, 13, 16, 0.45);
+}
+
+.proof-strip .proof-label {
+  max-inline-size: 19rem;
+  text-wrap: balance;
+}
+
+.credentials-strip.proof-strip {
+  border-block-start: 0;
+  padding-block: clamp(1rem, 2vw, 1.5rem) clamp(3rem, 6vw, 5rem);
+}
+
+.proof-stats {
+  --rail: var(--line-dark-2);
+  position: relative;
+  padding-block-start: 1.75rem;
+}
+
+.proof-stats li {
+  position: relative;
+  border-block-start: 0;
+  padding-block-start: 0;
+}
+
+/* Signal square: the reading on the scale for each tile */
+.proof-stats li::before {
+  content: "";
+  position: absolute;
+  inset-block-start: calc(-1.75rem - 4px);
+  inset-inline-start: 0;
+  inline-size: 9px;
+  block-size: 9px;
+  background: var(--signal);
+  z-index: 1;
+}
+
+/* Desktop: one rail across all three tiles */
+@media (min-width: 62rem) {
+  .proof-stats::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    block-size: 9px;
+    transform: translateY(-8px);
+    background:
+      linear-gradient(var(--rail), var(--rail)) left bottom / 100% 1px no-repeat,
+      repeating-linear-gradient(to right, var(--rail) 0 1px, transparent 1px 16px) left bottom / 100% 5px no-repeat,
+      repeating-linear-gradient(to right, var(--rail) 0 1px, transparent 1px 80px) left bottom / 100% 9px no-repeat;
+    transform-origin: left center;
+  }
+}
+
+/* Phone and tablet: tiles stack, so each gets its own short rail */
+@media (max-width: 61.99rem) {
+  .proof-stats {
+    grid-template-columns: 1fr;
+    gap: 3.5rem;
+  }
+
+  .proof-stats li {
+    grid-template-columns: auto 1fr;
+    align-items: end;
+    column-gap: 1.25rem;
+  }
+
+  .proof-stats li::after {
+    content: "";
+    position: absolute;
+    inset-block-start: calc(-1.75rem - 8px);
+    inset-inline: 0;
+    block-size: 9px;
+    background:
+      linear-gradient(var(--line-dark-2), var(--line-dark-2)) left bottom / 100% 1px no-repeat,
+      repeating-linear-gradient(to right, var(--line-dark-2) 0 1px, transparent 1px 16px) left bottom / 100% 5px no-repeat;
+  }
+
+  .proof-label {
+    max-inline-size: 18rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .proof-stats::before {
+      animation: rail-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 35%;
+    }
+
+    .proof-stats li::before {
+      animation: rail-mark linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 40%;
+    }
+  }
+}
+
+@keyframes rail-draw {
+  from { transform: translateY(-8px) scaleX(0); }
+  to { transform: translateY(-8px) scaleX(1); }
+}
+
+@keyframes rail-mark {
+  from { opacity: 0; transform: scale(0.2); }
+  to { opacity: 1; transform: scale(1); }
+}
