@@ -17,7 +17,15 @@
   <meta property="og:url" content="https://www.treanordigital.com/apps/ase-prep/" />
   <meta property="og:title" content="ASE A-Series Certification Prep for iOS | Treanor Digital" />
   <meta property="og:description" content="Native iOS exam prep for automotive technicians covering ASE A1 through A9. Timed mock exams, domain readiness tracking, and fair one-time pricing with no subscriptions. In development." />
-  <meta property="og:image" content="https://www.treanordigital.com/assets/images/ase-prep-hub.png" />
+  <meta property="og:image" content="https://www.treanordigital.com/assets/images/og-ase-prep.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="ASE A-Series Prep, in development and coming to iPhone, with two app screenshots." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ASE A-Series Certification Prep for iOS | Treanor Digital" />
+  <meta name="twitter:description" content="Native iOS exam prep for automotive technicians covering ASE A1 through A9. In development, coming to iPhone." />
+  <meta name="twitter:image" content="https://www.treanordigital.com/assets/images/og-ase-prep.jpg" />
+  <meta name="twitter:image:alt" content="ASE A-Series Prep, in development and coming to iPhone, with two app screenshots." />
 
   <!-- Self-Hosted Hero Font Preload -->
   <link rel="preload" href="../../assets/fonts/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin />
@@ -169,23 +177,29 @@
 
           <div class="app-phone-duo" aria-label="ASE A-Series Prep iOS screenshots">
             <div class="app-phone-frame">
-              <img
-                src="../../assets/images/ase-prep-hub.png"
-                alt="ASE A3 Study Hub on iOS displaying readiness percentage ring, A1 through A9 exam ribbon switcher, Quick 10 Quiz, 50-Question Mock Exam, and daily practice question"
-                width="640"
-                height="1391"
-                fetchpriority="high"
-                decoding="async"
-              />
+              <picture>
+                <source type="image/webp" srcset="../../assets/images/ase-prep-hub.webp" />
+                <img
+                  src="../../assets/images/ase-prep-hub.png"
+                  alt="ASE A3 Study Hub on iOS displaying readiness percentage ring, A1 through A9 exam ribbon switcher, Quick 10 Quiz, 50-Question Mock Exam, and daily practice question"
+                  width="640"
+                  height="1391"
+                  fetchpriority="high"
+                  decoding="async"
+                />
+              </picture>
             </div>
             <div class="app-phone-frame app-phone-frame-offset">
-              <img
-                src="../../assets/images/ase-prep-onboarding.png"
-                alt="ASE A-Series exam onboarding screen displaying Engine Repair A1, Automatic Transmission A2, and the ASE Master Tech Bundle"
-                width="640"
-                height="1391"
-                decoding="async"
-              />
+              <picture>
+                <source type="image/webp" srcset="../../assets/images/ase-prep-onboarding.webp" />
+                <img
+                  src="../../assets/images/ase-prep-onboarding.png"
+                  alt="ASE A-Series exam onboarding screen displaying Engine Repair A1, Automatic Transmission A2, and the ASE Master Tech Bundle"
+                  width="640"
+                  height="1391"
+                  decoding="async"
+                />
+              </picture>
             </div>
           </div>
         </div>
@@ -635,6 +649,7 @@
     </div>
   </footer>
 
+  <script src="../../assets/analytics.js" defer></script>
   <script src="../../assets/main.js" defer></script>
 </body>
 </html>

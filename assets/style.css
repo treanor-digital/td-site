@@ -2372,6 +2372,10 @@ strong {
   overflow: hidden;
 }
 
+.app-phone-frame picture {
+  display: contents;
+}
+
 .app-phone-frame img {
   display: block;
   inline-size: 100%;
