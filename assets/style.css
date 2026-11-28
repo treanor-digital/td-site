@@ -1155,6 +1155,41 @@ strong {
   margin-block-end: 0.85rem;
 }
 
+.pricing-lines {
+  margin-block-start: clamp(2.5rem, 5vw, 4rem);
+  max-inline-size: 44rem;
+}
+
+.pricing-lines h3 {
+  margin: 0 0 1rem;
+}
+
+.pricing-lines ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-block-start: 1px solid currentColor;
+}
+
+.pricing-lines li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  padding-block: 0.75rem;
+  border-block-end: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+}
+
+.pricing-lines li span:last-child {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.pricing-note {
+  margin: 1rem 0 0;
+  font-size: 0.9375rem;
+}
+
 .engagement-tag {
   font-size: 0.875rem;
   color: var(--mute-2);
