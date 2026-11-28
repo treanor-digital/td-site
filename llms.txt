@@ -1,13 +1,13 @@
 # Treanor Digital
 
-> Treanor Digital is a Monroe, Michigan consultancy led by Kevin Treanor, specializing in AI implementation, SEO, AEO and GEO, digital marketing, and native iOS development. Backed by 30 years in digital, including 20 in Detroit automotive.
+> Treanor Digital is a remote U.S. digital marketing consultancy led by Kevin Treanor, helping small businesses that do not have an in-house marketing team with websites, SEO, AEO and GEO (AI search visibility), and practical AI setup. Based in Monroe, Michigan; serving clients nationwide. Backed by 30 years in digital, including 20 in Detroit automotive.
 
 ## Core Services
 
-- [AI Strategy & Implementation](https://www.treanordigital.com/services/ai-consulting/): AI opportunity and workflow audits, custom Claude and LLM internal tools, sentiment and competitive intelligence pipelines, process automation, and team enablement.
-- [Digital Marketing & Brand Intelligence](https://www.treanordigital.com/services/digital-marketing/): Web strategy, UX, SEO, AEO, and GEO (AI search visibility), paid acquisition, email lifecycle, marketing analytics dashboards, and competitive benchmarking.
-- [Native iOS App Development](https://www.treanordigital.com/services/ios-app-development/): Native iOS Swift and SwiftUI application engineering, StoreKit 2 purchases, offline-capable data architecture, and App Store launch delivery.
-- [Web & Technology Consulting](https://www.treanordigital.com/services/web-technology-consulting/): Custom websites and web applications, Adobe Experience Manager (AEM), marketing stack audits and integrations, LMS setup, and technical leadership.
+- [Digital Marketing, SEO, AEO & GEO](https://www.treanordigital.com/services/digital-marketing/): The lead offer. SEO, AEO, and GEO (AI search visibility), conversion work, and clear reporting for small businesses without an in-house marketing team.
+- [Small-Business Websites](https://www.treanordigital.com/services/web-technology-consulting/): Marketing websites and web improvements built as part of a digital marketing engagement; the client owns the code.
+- [AI Setup & Integration](https://www.treanordigital.com/services/ai-consulting/): Practical AI workflows and tools built into the software a small business already uses, with documentation and training.
+- [Native iOS App Development](https://www.treanordigital.com/services/ios-app-development/): Supporting service. Native Swift and SwiftUI apps designed and built directly with the client.
 
 ## Engagement Models & Free Audit
 
