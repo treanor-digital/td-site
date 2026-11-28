@@ -11,83 +11,59 @@
   }
 
   /* ========================================================================
-     2. Content-Driven Responsive Navigation Bar
-        Measures natural inline row width via ResizeObserver so adding links
-        later automatically shifts the collapse threshold with no hard-coded
-        breakpoint.
+     2. Header: full nav at the top, compact on scroll (Exo-style)
+        At the top of the page the header shows the wordmark and inline
+        links. Once the page scrolls, the wordmark folds into the TD mark
+        and the links fold into a Menu button that opens a full-screen
+        overlay (native popover: Esc and outside clicks close it). Free
+        Report stays visible in both states. On narrow screens the inline
+        links never show, so Menu is always there.
      ======================================================================== */
+  const root = document.documentElement;
   const header = document.querySelector('.site-header');
-  const headerInner = header?.querySelector('.header-inner');
   const siteMenu = document.getElementById('site-menu');
+  const menuButton = header?.querySelector('.menu-button');
 
-  if (header && headerInner && siteMenu) {
-    let lastHeaderWidth = 0;
-    let rafMeasure = 0;
-    const supportsPopoverPseudo = CSS.supports('selector(:popover-open)');
-
-    const isMenuOpen = () =>
-      (supportsPopoverPseudo && siteMenu.matches(':popover-open')) ||
-      siteMenu.classList.contains(':popover-open');
-
-    const syncNavbarLayout = (force = false) => {
-      const currentWidth = header.getBoundingClientRect().width;
-      const currentlyWide = header.classList.contains('is-wide');
-
-      // When collapsed, only remeasure if the header grew (prevents shrink thrash)
-      if (!force && !currentlyWide && currentWidth <= lastHeaderWidth) {
-        lastHeaderWidth = currentWidth;
-        return;
-      }
-      lastHeaderWidth = currentWidth;
-
-      const wasOpen = !currentlyWide && isMenuOpen();
-
-      // Suppress transitions during measurement so the menu never flickers
-      header.classList.add('is-measuring');
-      header.classList.add('is-wide');
-      siteMenu.removeAttribute('popover');
-
-      const fitsInline = headerInner.scrollWidth <= headerInner.clientWidth + 1;
-
-      if (fitsInline) {
-        header.classList.add('is-wide');
-        siteMenu.removeAttribute('popover');
-      } else {
-        header.classList.remove('is-wide');
-        siteMenu.setAttribute('popover', 'auto');
-        if (wasOpen && typeof siteMenu.showPopover === 'function') {
-          try {
-            siteMenu.showPopover();
-          } catch {
-            // Ignore if already open or polyfill pending
-          }
-        }
-      }
-
-      cancelAnimationFrame(rafMeasure);
-      rafMeasure = requestAnimationFrame(() => {
-        header.classList.remove('is-measuring');
-      });
+  if (header) {
+    let ticking = false;
+    const syncScrolled = () => {
+      ticking = false;
+      root.classList.toggle('is-scrolled', window.scrollY > 64);
     };
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(syncScrolled);
+        }
+      },
+      { passive: true }
+    );
+    syncScrolled();
+    // Enable transitions only after the first paint, so a reload mid-page
+    // starts in the compact state without animating into it
+    requestAnimationFrame(() => requestAnimationFrame(() => header.classList.add('is-ready')));
+  }
 
-    const navObserver = new ResizeObserver(() => syncNavbarLayout(false));
-    navObserver.observe(header);
-    navObserver.observe(siteMenu);
+  if (siteMenu && menuButton) {
+    siteMenu.addEventListener('toggle', (e) => {
+      const open = e.newState === 'open';
+      menuButton.setAttribute('aria-expanded', String(open));
+      root.classList.toggle('menu-open', open);
+      if (open) {
+        siteMenu.querySelector('.menu-links a')?.focus({ preventScroll: true });
+      } else if (siteMenu.contains(document.activeElement) || document.activeElement === document.body) {
+        menuButton.focus({ preventScroll: true });
+      }
+    });
 
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(() => syncNavbarLayout(true));
-    }
-    syncNavbarLayout(true);
-
-    // Dismiss collapsed popover menu when clicking an in-page anchor link
     siteMenu.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => {
-        if (!header.classList.contains('is-wide') && typeof siteMenu.hidePopover === 'function') {
-          try {
-            siteMenu.hidePopover();
-          } catch {
-            // Ignore if already closed
-          }
+        try {
+          siteMenu.hidePopover();
+        } catch {
+          // Already closed
         }
       });
     });
