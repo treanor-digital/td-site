@@ -26,10 +26,31 @@
 
   if (header) {
     let ticking = false;
+    // Transparent header: read the background directly behind the header's
+    // midline and flip the header to ink when it sits over a light band
+    const bgBehindHeader = () => {
+      const y = Math.round(header.getBoundingClientRect().height / 2);
+      const stack = document.elementsFromPoint(Math.round(window.innerWidth / 2), y);
+      for (const el of stack) {
+        if (header.contains(el)) continue;
+        for (let node = el; node && node !== document.documentElement; node = node.parentElement) {
+          const bg = getComputedStyle(node).backgroundColor;
+          const m = bg.match(/rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?/);
+          if (m && (m[4] === undefined || Number(m[4]) > 0.5)) {
+            return (0.2126 * m[1] + 0.7152 * m[2] + 0.0722 * m[3]) / 255;
+          }
+        }
+        break;
+      }
+      return 0; // Treat unknown as dark: the page opens on a dark hero
+    };
+
     const syncScrolled = () => {
       ticking = false;
       root.classList.toggle('is-scrolled', window.scrollY > 64);
+      root.classList.toggle('header-on-light', bgBehindHeader() > 0.55);
     };
+    window.addEventListener('resize', () => requestAnimationFrame(syncScrolled));
     window.addEventListener(
       'scroll',
       () => {

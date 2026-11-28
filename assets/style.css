@@ -3668,3 +3668,72 @@ html.menu-open {
   }
 }
 
+
+/* ==========================================================================
+   Transparent header
+   No bar: the header floats over the page. Every page's first section
+   slides up underneath it. Over light bands (html.header-on-light, set by
+   main.js from the background behind the header) the type flips to ink
+   and the Free Report pill inverts.
+   ========================================================================== */
+
+.site-header {
+  background: transparent;
+  border-block-end: 0;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  margin-block-end: calc(var(--header-height) * -1);
+  color: var(--bone);
+}
+
+/* hero-exo already reserved header space with its own negative margin */
+.hero-exo {
+  margin-block-start: 0;
+}
+
+main > .subpage-hero:first-child {
+  padding-block-start: calc(var(--header-height) + clamp(4rem, 9vw, 7.5rem));
+}
+
+.site-header .brand-link,
+.nav-inline a,
+.menu-button {
+  color: var(--bone);
+}
+
+.scroll-progress {
+  display: none;
+}
+
+html.header-on-light .site-header .brand-link,
+html.header-on-light .nav-inline a,
+html.header-on-light .site-header .menu-button,
+html.header-on-light .site-header .menu-button:hover {
+  color: var(--ink);
+}
+
+html.header-on-light .header-cta {
+  background: var(--ink);
+  color: var(--bone);
+}
+
+html.header-on-light .header-cta:hover {
+  background: var(--ink-2);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-header .brand-link,
+  .nav-inline a,
+  .menu-button,
+  .header-cta {
+    transition-property: color, background-color, opacity, gap;
+    transition-duration: 280ms;
+    transition-timing-function: ease;
+  }
+}
+
+@media (forced-colors: active) {
+  .site-header {
+    background: Canvas;
+  }
+}
