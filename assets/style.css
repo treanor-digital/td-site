@@ -49,6 +49,7 @@
   --primary-blue: #1D63D5;  /* cobalt square marker */
   --primary-yellow: #F0B400;/* gold-yellow square marker */
   --primary-green: #1B8A5A; /* emerald square marker */
+  --accent-square: var(--signal);
 
   /* Legacy aliases (older inline styles reference these) */
   --td-chalk: var(--ground);
@@ -439,11 +440,31 @@ h1[tabindex="-1"]:focus {
   margin: 0 0 1.5rem;
 }
 
+[data-accent="blue"] {
+  --accent-square: var(--primary-blue);
+}
+
+[data-accent="yellow"] {
+  --accent-square: var(--primary-yellow);
+}
+
+[data-accent="green"] {
+  --accent-square: var(--primary-green);
+}
+
+[data-accent="ink"] {
+  --accent-square: var(--ink);
+}
+
+[data-accent="ink"] .band-noir {
+  --accent-square: var(--bone-hi);
+}
+
 .eyebrow::before {
   content: "";
   inline-size: 7px;
   block-size: 7px;
-  background: var(--signal);
+  background: var(--accent-square);
   flex-shrink: 0;
 }
 
@@ -1428,8 +1449,56 @@ strong {
 }
 
 .engagement-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   font-size: 0.875rem;
   color: var(--mute-2);
+}
+
+.engagement-tag-blue::before,
+.engagement-tag-yellow::before,
+.engagement-tag-green::before {
+  content: "";
+  inline-size: 7px;
+  block-size: 7px;
+  flex-shrink: 0;
+}
+
+.engagement-tag-blue::before {
+  background: var(--primary-blue);
+}
+
+.engagement-tag-yellow::before {
+  background: var(--primary-yellow);
+}
+
+.engagement-tag-green::before {
+  background: var(--primary-green);
+}
+
+.card-square {
+  display: block;
+  inline-size: 9px;
+  block-size: 9px;
+  margin-block-end: 1.15rem;
+  background: var(--ink);
+}
+
+.card-square-blue {
+  background: var(--primary-blue);
+}
+
+.card-square-yellow {
+  background: var(--primary-yellow);
+}
+
+.card-square-green {
+  background: var(--primary-green);
+}
+
+.card-square-ink {
+  background: var(--ink);
 }
 
 .engagement-tag-accent {
@@ -2004,12 +2073,30 @@ strong {
   margin-block-end: 0.35rem;
 }
 
-.channel-label-signal::before {
+.channel-label-signal::before,
+.channel-label-blue::before,
+.channel-label-yellow::before,
+.channel-label-green::before {
   content: "";
-  inline-size: 6px;
-  block-size: 6px;
-  background: var(--signal);
+  inline-size: 7px;
+  block-size: 7px;
   flex-shrink: 0;
+}
+
+.channel-label-signal::before {
+  background: var(--signal);
+}
+
+.channel-label-blue::before {
+  background: var(--primary-blue);
+}
+
+.channel-label-yellow::before {
+  background: var(--primary-yellow);
+}
+
+.channel-label-green::before {
+  background: var(--primary-green);
 }
 
 .channel-title {
@@ -2774,7 +2861,7 @@ strong {
   content: "";
   inline-size: 7px;
   block-size: 7px;
-  background: var(--signal);
+  background: var(--accent-square);
 }
 
 .toc-list {
@@ -3312,7 +3399,7 @@ strong {
   content: "";
   inline-size: 7px;
   block-size: 7px;
-  background: var(--signal);
+  background: var(--accent-square);
 }
 
 .author-card h2 {
@@ -3351,6 +3438,13 @@ strong {
   .author-card-role::before,
   .hero-strip-reply::before,
   .channel-label-signal::before,
+  .channel-label-blue::before,
+  .channel-label-yellow::before,
+  .channel-label-green::before,
+  .engagement-tag-blue::before,
+  .engagement-tag-yellow::before,
+  .engagement-tag-green::before,
+  .card-square,
   .service-row .row-square,
   .site-menu a[aria-current="page"]::before {
     background: Highlight;
