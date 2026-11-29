@@ -803,9 +803,7 @@ strong {
 
 .hero-media {
   position: absolute;
-  inset: -7rem 0 -2.5rem;
-  --parallax-from: -24px;
-  --parallax-to: 88px;
+  inset: 0;
   z-index: -2;
   display: block;
 }
@@ -1767,78 +1765,6 @@ strong {
   }
 }
 
-/* Experimental: Free Report scroll choreography (isolated for easy rollback) */
-@keyframes report-card-to-left {
-  from {
-    transform: translate3d(clamp(12rem, 21vw, 19rem), 0, 0);
-  }
-  to {
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-@keyframes report-word-left-to-right {
-  from {
-    transform: translate3d(calc(-1 * clamp(17rem, 34vw, 32rem)), 2.5rem, 0);
-  }
-  to {
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-@keyframes report-word-right-to-right {
-  from {
-    transform: translate3d(clamp(4rem, 9vw, 9rem), 2.5rem, 0);
-  }
-  to {
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-@keyframes report-copy-rise {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 3.5rem, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-@media (min-width: 62rem) and (prefers-reduced-motion: no-preference) {
-  @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    .report-band {
-      view-timeline: --report-tl block;
-    }
-
-    .report-card {
-      animation: report-card-to-left linear both;
-      animation-timeline: --report-tl;
-      animation-range: entry 14% cover 52%;
-    }
-
-    .report-word-left {
-      animation: report-word-left-to-right linear both;
-      animation-timeline: --report-tl;
-      animation-range: entry 14% cover 52%;
-    }
-
-    .report-word-right {
-      animation: report-word-right-to-right linear both;
-      animation-timeline: --report-tl;
-      animation-range: entry 14% cover 52%;
-    }
-
-    .report-eyebrow,
-    .report-copy {
-      animation: report-copy-rise linear both;
-      animation-timeline: --report-tl;
-      animation-range: entry 26% cover 56%;
-    }
-  }
-}
-
 /* ==========================================================================
    Split layout primitive
    ========================================================================== */
@@ -1921,7 +1847,7 @@ strong {
 
 .about-figure img {
   object-fit: cover;
-  object-position: 72% 40%;
+  object-position: 64% 42%;
 }
 
 .about-figure figcaption {
@@ -1998,13 +1924,6 @@ strong {
   color: var(--soft);
   font-size: 1rem;
   margin: 0;
-}
-
-/* Retired decorative parallax marks from the previous direction */
-.noir-parallax-mark,
-.noir-parallax-accent,
-.hero-parallax-stage {
-  display: none;
 }
 
 /* ==========================================================================
@@ -2661,8 +2580,20 @@ strong {
 }
 
 /* ==========================================================================
-   Motion: scroll-driven (compositor-only, reduced-motion & feature gated)
+   Motion: editorial scroll-driven parallax & reveals
+   Compositor-only (transform + opacity), feature-gated and reduced-motion safe.
+   Tune overall parallax strength via --plx-scale (1 = noticeable, 0.5 = subtle).
    ========================================================================== */
+
+:root {
+  --plx-scale: 1;
+}
+
+@media (max-width: 48rem) {
+  :root {
+    --plx-scale: 0.55;
+  }
+}
 
 @keyframes scroll-progress-grow {
   from {
@@ -2673,23 +2604,25 @@ strong {
   }
 }
 
-@keyframes subtle-parallax {
-  from {
-    transform: translate3d(0, var(--parallax-from, -28px), 0);
-  }
-  to {
-    transform: translate3d(0, var(--parallax-to, 48px), 0);
-  }
-}
-
 @keyframes line-reveal {
   from {
     opacity: 0;
-    transform: translate3d(0, 28px, 0);
+    transform: translate3d(0, 32px, 0);
   }
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes square-settle {
+  from {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
   }
 }
 
@@ -2702,6 +2635,135 @@ strong {
     opacity: 1;
     transform: translate3d(0, 0, 0);
   }
+}
+
+/* 1 · Hero sky depth + opening foreground drift */
+@keyframes plx-hero-photo {
+  from {
+    transform: translate3d(0, calc(-3% * var(--plx-scale)), 0) scale(1.09);
+  }
+  to {
+    transform: translate3d(0, calc(10% * var(--plx-scale)), 0) scale(1.02);
+  }
+}
+
+@keyframes plx-hero-opening {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0.45;
+    transform: translate3d(0, calc(-72px * var(--plx-scale)), 0);
+  }
+}
+
+@keyframes plx-hero-body {
+  from {
+    transform: translate3d(0, calc(36px * var(--plx-scale)), 0);
+  }
+  to {
+    transform: translate3d(0, calc(-20px * var(--plx-scale)), 0);
+  }
+}
+
+/* 2 · Services oversized display word depth */
+@keyframes plx-display-word {
+  from {
+    transform: translate3d(0, calc(-32px * var(--plx-scale)), 0);
+  }
+  to {
+    transform: translate3d(0, calc(48px * var(--plx-scale)), 0);
+  }
+}
+
+/* 3 · Free Report vertical depth split (foreground card vs title) */
+@keyframes plx-report-card {
+  from {
+    transform: translate3d(0, calc(72px * var(--plx-scale)), 0);
+  }
+  to {
+    transform: translate3d(0, calc(-48px * var(--plx-scale)), 0);
+  }
+}
+
+@keyframes plx-report-title {
+  from {
+    transform: translate3d(0, calc(-24px * var(--plx-scale)), 0);
+  }
+  to {
+    transform: translate3d(0, calc(30px * var(--plx-scale)), 0);
+  }
+}
+
+@keyframes plx-report-copy {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 34px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* 4 · Principal-Led Practice Detroit skyline window depth */
+@keyframes plx-detroit-window {
+  from {
+    transform: translate3d(0, calc(-7% * var(--plx-scale)), 0) scale(1.16);
+  }
+  to {
+    transform: translate3d(0, calc(7% * var(--plx-scale)), 0) scale(1.06);
+  }
+}
+
+/* 5 · Mountain sunrise footer curtain reveal */
+@keyframes plx-footer-photo {
+  from {
+    opacity: 0.65;
+    transform: translate3d(0, calc(-12% * var(--plx-scale)), 0) scale(1.14);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1.02);
+  }
+}
+
+@keyframes plx-footer-copy {
+  from {
+    opacity: 0;
+    transform: translate3d(0, calc(52px * var(--plx-scale)), 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* 6 · ASE Prep opposing iPhone frame depth */
+@keyframes plx-phone-up {
+  from {
+    transform: translate3d(0, calc(30px * var(--plx-scale)), 0);
+  }
+  to {
+    transform: translate3d(0, calc(-26px * var(--plx-scale)), 0);
+  }
+}
+
+@keyframes plx-phone-down {
+  from {
+    transform: translate3d(0, calc(-26px * var(--plx-scale)), 0);
+  }
+  to {
+    transform: translate3d(0, calc(30px * var(--plx-scale)), 0);
+  }
+}
+
+/* Clean curtain layering so adjacent bands glide crisply over hero & footer */
+.hero-action-strip,
+main {
+  position: relative;
+  z-index: 2;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -2733,20 +2795,138 @@ strong {
   }
 
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    .hero {
-      view-timeline: --hero-tl block;
-    }
-
-    .hero .parallax-layer {
-      animation: subtle-parallax linear both;
-      animation-timeline: --hero-tl;
-      animation-range: exit 0% exit 100%;
-    }
-
+    /* General editorial reveal */
     .reveal-item {
       animation: line-reveal auto linear backwards;
       animation-timeline: view();
-      animation-range: entry 4% entry 36%;
+      animation-range: entry 5% entry 40%;
+    }
+
+    /* 1 · Hero sky parallax & layered foreground scroll */
+    .hero-exo {
+      view-timeline: --hero-tl block;
+    }
+
+    .hero-exo .hero-media img {
+      transform-origin: 50% 60%;
+      animation: plx-hero-photo linear both;
+      animation-timeline: --hero-tl;
+      animation-range: contain 0% exit 100%;
+    }
+
+    .hero-exo .hero-opening {
+      animation: plx-hero-opening linear both;
+      animation-timeline: --hero-tl;
+      animation-range: contain 5% exit 72%;
+    }
+
+    .hero-exo .hero-body {
+      animation: plx-hero-body linear both;
+      animation-timeline: --hero-tl;
+      animation-range: contain 25% exit 100%;
+    }
+
+    /* 2 · Services display word drift + crisp square & row unveil */
+    .display-header {
+      view-timeline: --display-hdr-tl block;
+    }
+
+    .display-header .display-word {
+      animation: plx-display-word linear both;
+      animation-timeline: --display-hdr-tl;
+      animation-range: entry 0% exit 100%;
+    }
+
+    .service-row .row-square {
+      animation: square-settle auto linear backwards;
+      animation-timeline: view();
+      animation-range: entry 10% entry 46%;
+    }
+
+    /* Staggered card cascade on desktop 3-column engagement grid */
+    @media (min-width: 54rem) {
+      .cards-3 .service-card:nth-child(1) {
+        animation-range: entry 4% entry 36%;
+      }
+
+      .cards-3 .service-card:nth-child(2) {
+        animation-range: entry 12% entry 44%;
+      }
+
+      .cards-3 .service-card:nth-child(3) {
+        animation-range: entry 20% entry 52%;
+      }
+    }
+
+    /* 3 · Free Report vertical depth split */
+    .report-band {
+      view-timeline: --report-tl block;
+    }
+
+    .report-band .report-card {
+      animation: plx-report-card linear both;
+      animation-timeline: --report-tl;
+      animation-range: entry 0% exit 100%;
+    }
+
+    .report-band .report-title {
+      animation: plx-report-title linear both;
+      animation-timeline: --report-tl;
+      animation-range: entry 0% exit 100%;
+    }
+
+    .report-band .report-eyebrow,
+    .report-band .report-copy {
+      animation: plx-report-copy linear both;
+      animation-timeline: --report-tl;
+      animation-range: entry 12% cover 46%;
+    }
+
+    /* 4 · Principal-Led Practice Detroit skyline window depth */
+    .noir-showcase {
+      view-timeline: --about-tl block;
+    }
+
+    .noir-showcase .about-figure img {
+      transform-origin: 64% 45%;
+      animation: plx-detroit-window linear both;
+      animation-timeline: --about-tl;
+      animation-range: entry 0% exit 100%;
+    }
+
+    /* 5 · Mountain sunrise footer curtain reveal */
+    .td-footer:not(.td-footer--compact) {
+      view-timeline: --footer-tl block;
+    }
+
+    .td-footer:not(.td-footer--compact) .td-footer__art img {
+      transform-origin: 50% 60%;
+      animation: plx-footer-photo linear both;
+      animation-timeline: --footer-tl;
+      animation-range: entry 0% entry 100%;
+    }
+
+    .td-footer:not(.td-footer--compact) .td-footer__main {
+      animation: plx-footer-copy linear both;
+      animation-timeline: --footer-tl;
+      animation-range: entry 14% entry 96%;
+    }
+
+    /* 6 · ASE Prep opposing iPhone depth */
+    .app-phone-duo {
+      view-timeline: --phones-tl block;
+    }
+
+    .app-phone-duo .app-phone-frame:first-child {
+      animation: plx-phone-up linear both;
+      animation-timeline: --phones-tl;
+      animation-range: entry 0% exit 100%;
+    }
+
+    .app-phone-duo .app-phone-frame-offset {
+      animation: plx-phone-down linear both;
+      animation-timeline: --phones-tl;
+      animation-range: entry 0% exit 100%;
     }
   }
 }
@@ -3987,7 +4167,7 @@ strong {
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0;
 }
 
 .header-cta {
@@ -4009,10 +4189,12 @@ strong {
 }
 
 .menu-button {
+  margin-inline-start: 0.5rem;
   border-color: transparent;
   padding-inline: 0.75rem 0.5rem;
   gap: 0.75rem;
   overflow: hidden;
+  flex-shrink: 0;
 }
 
 .menu-button:hover {
@@ -4070,21 +4252,26 @@ html.is-scrolled .site-header .brand-link .brand-wordmark {
     display: flex;
   }
 
-  html:not(.is-scrolled) .site-header .menu-button {
-    max-inline-size: 0;
+  .site-header .menu-button {
     min-inline-size: 0;
-    padding-inline: 0;
-    opacity: 0;
-    visibility: hidden;
+    inline-size: 5.5rem;
+    padding-inline: 0.65rem 0.5rem;
   }
 
-  .site-header .menu-button {
-    max-inline-size: 8rem;
+  html:not(.is-scrolled) .site-header .menu-button {
+    inline-size: 0;
+    margin-inline-start: 0;
+    padding-inline: 0;
+    border-inline-width: 0;
+    opacity: 0;
+    transform: translate3d(8px, 0, 0);
+    visibility: hidden;
+    pointer-events: none;
   }
 
   html.is-scrolled .nav-inline {
     opacity: 0;
-    transform: translateX(1.5rem);
+    transform: translate3d(1rem, 0, 0);
     visibility: hidden;
     pointer-events: none;
   }
@@ -4108,33 +4295,47 @@ html.is-scrolled .site-header .brand-link .brand-wordmark {
 /* Motion: only after first paint (.is-ready), and only if allowed */
 @media (prefers-reduced-motion: no-preference) {
   .site-header.is-ready .brand-link {
-    transition: gap 420ms var(--ease-out);
+    transition: gap 480ms var(--ease-out), color 280ms ease;
   }
 
   .site-header.is-ready .brand-wordmark {
-    transition: max-inline-size 480ms var(--ease-out), opacity 260ms ease;
+    transition: max-inline-size 520ms var(--ease-out), opacity 280ms ease;
   }
 
   .site-header.is-ready .nav-inline {
     transition:
-      opacity 260ms ease,
-      transform 420ms var(--ease-out),
-      visibility 0s linear 420ms;
+      opacity 280ms ease,
+      transform 460ms var(--ease-out),
+      visibility 0s linear 460ms;
   }
 
   html:not(.is-scrolled) .site-header.is-ready .nav-inline {
     transition:
-      opacity 320ms ease 120ms,
-      transform 480ms var(--ease-out) 80ms,
+      opacity 340ms ease 140ms,
+      transform 520ms var(--ease-out) 100ms,
       visibility 0s;
   }
 
   .site-header.is-ready .menu-button {
     transition:
-      max-inline-size 420ms var(--ease-out),
-      padding 420ms var(--ease-out),
-      opacity 260ms ease,
+      inline-size 520ms var(--ease-out),
+      margin-inline-start 520ms var(--ease-out),
+      padding-inline 520ms var(--ease-out),
+      transform 520ms var(--ease-out),
+      opacity 320ms ease 80ms,
+      color 280ms ease,
       visibility 0s linear 0s;
+  }
+
+  html:not(.is-scrolled) .site-header.is-ready .menu-button {
+    transition:
+      inline-size 480ms var(--ease-out),
+      margin-inline-start 480ms var(--ease-out),
+      padding-inline 480ms var(--ease-out),
+      transform 480ms var(--ease-out),
+      opacity 220ms ease,
+      color 280ms ease,
+      visibility 0s linear 480ms;
   }
 }
 
@@ -4451,12 +4652,18 @@ html.header-on-light .header-cta:hover {
     font-size: 0.875rem;
   }
 
-  html.is-scrolled .site-header .menu-button {
+  .site-header .menu-button {
+    inline-size: 2.75rem;
     padding-inline: 0.6rem;
     gap: 0;
   }
 
-  html.is-scrolled .site-header .menu-button-label {
+  html:not(.is-scrolled) .site-header .menu-button {
+    inline-size: 0;
+    padding-inline: 0;
+  }
+
+  .site-header .menu-button-label {
     position: absolute;
     inline-size: 1px;
     block-size: 1px;
