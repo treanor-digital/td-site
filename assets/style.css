@@ -710,6 +710,12 @@ strong {
   color: var(--ink);
 }
 
+.band-chalk + .band-chalk,
+.band-paper + .band-chalk,
+.band-chalk + .band-paper {
+  border-block-start: 1px solid var(--line-light);
+}
+
 .band-noir {
   background: var(--ink);
   color: var(--bone);
@@ -2235,7 +2241,7 @@ strong {
 
 .radio-option:has(input:checked) {
   border-color: var(--ink);
-  background: var(--ground);
+  background: var(--stone);
 }
 
 @media (pointer: coarse) {
@@ -2265,114 +2271,12 @@ strong {
 }
 
 /* ==========================================================================
-   Footer
-   ========================================================================== */
-
-.site-footer {
-  background: var(--ink-deep);
-  color: var(--bone);
-  padding-block: clamp(3.5rem, 6vw, 5rem) 2.5rem;
-}
-
-.footer-sign {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 2rem;
-  padding-block-end: clamp(3rem, 6vw, 5rem);
-}
-
-.footer-sign .display-word {
-  font-size: clamp(4rem, 1rem + 8vw, 8.5rem);
-  color: var(--bone);
-}
-
-.footer-sign .display-word em {
-  color: var(--mute);
-}
-
-.footer-inner {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.75rem 2rem;
-  padding-block-start: 2rem;
-  border-block-start: 1px solid var(--line-dark-2);
-  align-items: start;
-}
-
-@media (min-width: 52rem) {
-  .footer-inner {
-    grid-template-columns: auto 1fr auto;
-    align-items: center;
-  }
-
-  .footer-nav {
-    justify-content: center;
-  }
-}
-
-.footer-brand {
-  color: var(--bone);
-}
-
-.footer-brand .brand-wordmark {
-  font-size: 1.125rem;
-}
-
-.footer-nav {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 1.75rem;
-}
-
-.footer-nav a {
-  color: var(--soft);
-  text-decoration: none;
-  font-size: 1rem;
-  min-block-size: 2.5rem;
-  display: inline-flex;
-  align-items: center;
-  transition: color 180ms ease;
-}
-
-.footer-nav a:hover {
-  color: var(--bone);
-}
-
-.footer-nav .footer-cta {
-  color: var(--bone);
-  text-decoration: underline;
-  text-decoration-color: var(--line-dark-2);
-  text-underline-offset: 5px;
-}
-
-.footer-meta {
-  font-size: 0.9375rem;
-  color: var(--mute);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 1.5rem;
-}
-
-.footer-meta a {
-  color: var(--soft);
-  text-decoration: underline;
-  text-decoration-color: var(--line-dark-2);
-  text-underline-offset: 4px;
-}
-
-.footer-meta a:hover {
-  color: var(--bone);
-}
-
-/* ==========================================================================
-   Editorial photo footer (.td-footer)
-   Feathered sunrise peak photograph anchored right over --ink-deep; editorial
-   copy & structured links follow Exo v8 tokens (Inter Tight, --bone/--soft/--mute,
-   hairline dividers, no logo repeat since the sticky header carries the mark).
+   Footer (.td-footer)
+   Two variants sharing one unified bottom directory (.td-footer__bottom):
+   1. Large hero origin footer (.td-footer) — homepage, feathered sunrise peak
+      photograph anchored right over --ink-deep with editorial invite.
+   2. Compact CTA footer (.td-footer.td-footer--compact) — subpages, "Let's
+      talk." display sign-off and primary/secondary CTAs over --ink-deep.
    ========================================================================== */
 
 .td-footer {
@@ -2385,6 +2289,32 @@ strong {
   padding-block: clamp(5rem, 9vw, 8.5rem) clamp(2.5rem, 4vw, 3.5rem);
   display: flex;
   flex-direction: column;
+}
+
+.td-footer--compact {
+  min-block-size: 0;
+  padding-block: clamp(3.5rem, 6vw, 5.25rem) clamp(2.25rem, 4vw, 3.25rem);
+}
+
+.td-footer--compact .td-footer__shell {
+  gap: clamp(2.75rem, 5vw, 4rem);
+}
+
+.td-footer__sign {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.td-footer__sign .display-word {
+  font-size: clamp(4rem, 1rem + 8vw, 8.5rem);
+  color: var(--bone-hi);
+}
+
+.td-footer__sign .display-word em {
+  color: var(--mute);
 }
 
 .td-footer__art {
@@ -2752,7 +2682,7 @@ strong {
 .subpage-hero {
   position: relative;
   overflow: clip;
-  background: var(--ink-2);
+  background: var(--ink);
   padding-block: clamp(4rem, 9vw, 7.5rem) clamp(3.5rem, 6vw, 5rem);
 }
 
@@ -2948,7 +2878,7 @@ strong {
 .prose-body code {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.85em;
-  background: var(--paper);
+  background: var(--stone);
   border: 1px solid var(--line-light);
   border-radius: 4px;
   padding: 0.05rem 0.35rem;
@@ -2957,7 +2887,8 @@ strong {
 .policy-callout,
 .takeaway-box {
   position: relative;
-  background: var(--paper);
+  background: var(--stone);
+  border: 1px solid var(--line-light);
   border-radius: 8px;
   padding: clamp(1.5rem, 3vw, 2.25rem);
   margin-block: 2rem;
@@ -3004,7 +2935,7 @@ strong {
 }
 
 @media (min-width: 56rem) {
-  .about-hero-grid {
+  .about-hero-grid:has(.portrait-frame) {
     grid-template-columns: minmax(0, 7fr) minmax(15rem, 4fr);
   }
 }
@@ -3079,7 +3010,7 @@ strong {
   padding: 1.5rem;
   border: 1px solid var(--line-light);
   border-radius: 8px;
-  background: var(--paper);
+  background: var(--stone);
   font-size: 0.9375rem;
   color: var(--mute-2);
 }
@@ -3114,7 +3045,7 @@ strong {
   padding: 1rem 1.25rem;
   font-size: 0.9375rem;
   color: var(--mute-2);
-  background: var(--ground);
+  background: var(--stone);
   border-block-end: 1px solid var(--line-light);
 }
 
@@ -3125,7 +3056,7 @@ strong {
 }
 
 .data-table thead th {
-  background: var(--ground);
+  background: var(--stone);
   color: var(--ink);
   font-size: 0.875rem;
   font-weight: 500;
@@ -3200,7 +3131,7 @@ strong {
     position: sticky;
     inset-block-start: 0;
     z-index: 2;
-    background: var(--ground);
+    background: var(--stone);
     border-block-end: 1px solid var(--line-light);
   }
 
@@ -3361,7 +3292,8 @@ strong {
   position: relative;
   margin-block-start: 3.5rem;
   padding: clamp(1.75rem, 4vw, 3rem);
-  background: var(--paper);
+  background: var(--stone);
+  border: 1px solid var(--line-light);
   border-radius: 8px;
   display: grid;
   gap: 0.85rem;
@@ -3445,11 +3377,6 @@ strong {
 /* Homepage contact sign-off word */
 .contact-word {
   margin-block-end: clamp(3rem, 6vw, 5rem);
-}
-
-.site-footer > .footer-inner:first-child {
-  border-block-start: 0;
-  padding-block-start: 0;
 }
 
 @media (max-width: 40rem) {
