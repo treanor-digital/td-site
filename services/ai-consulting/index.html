@@ -184,7 +184,7 @@
   </header>
 
   <main>
-    <section class="band-noir subpage-hero has-strip">
+    <section id="top" class="band-noir subpage-hero">
       <div class="container">
         <div class="subpage-crumb">
           <a href="../../#services">&larr; Back to Services</a>
@@ -192,21 +192,14 @@
         <p class="eyebrow">Service · AI Consulting &amp; Workflow Engineering</p>
         <h1 id="main-content" tabindex="-1">AI Strategy &amp; <em>Implementation.</em></h1>
         <p class="lead" style="margin-top:1.25rem; margin-bottom:0;">
-          Practical AI workflows and tools built into the software you already use. I start with one job that is eating your team's time, then set it up, document it, and train you. Sprints start at $2,500.
+          Practical AI workflows and tools built into the software you already use. I start with one job that is eating your team's time, then set it up, document it, and train you.
         </p>
         <div class="subpage-meta">
           <span>Model: Direct Principal Build</span>
           <span>Scope: Audits, Custom Tools &amp; Training</span>
-          <span>Motto: AI-Native, Not AI-Obsessed</span>
+          <span>Starting at: $2,500 · 1 to 3 Weeks</span>
         </div>
       </div>
-      <figure class="service-strip">
-        <picture>
-          <source type="image/webp" srcset="../../assets/images/service-ai-strategy-1200.webp 1200w, ../../assets/images/service-ai-strategy-2400.webp 2400w" sizes="100vw" />
-          <img src="../../assets/images/service-ai-strategy-1200.jpg" alt="A minimal desk with a curved monitor, speakers and a floor lamp in a dark room" width="1200" height="800" decoding="async" style="object-position:50% 62%" />
-        </picture>
-        <figcaption>Photo: Dillon Shook on Unsplash</figcaption>
-      </figure>
     </section>
 
     <section class="band-chalk section">
@@ -223,7 +216,7 @@
         </aside>
 
         <article class="prose-body">
-          <h2 id="problem">Why Most Small Business AI Pilots Stall</h2>
+          <h2 id="problem" tabindex="-1">Why Most Small Business AI Pilots Stall</h2>
           <p>
             Most small businesses do not have an AI technology problem. They have an implementation problem. Leadership buys seats to three chat subscriptions, teams run a few experiments, and six weeks later everyone slides back to old habits because nobody wired AI into real workflows or wrote down clear safety rules.
           </p>
@@ -231,27 +224,78 @@
             My approach starts from your actual work, not model hype. Before writing any code, I distinguish between two very different goals: <strong>augmenting your core craft</strong> (sharpening client deliverables, research, and analysis) versus <strong>automating operational overhead</strong> (clearing inbox triage, reporting prep, and repetitive admin work).
           </p>
 
-          <h2 id="deliverables">What I Build and Deliver</h2>
-          <ul>
-            <li><strong>AI Opportunity &amp; Workflow Audits:</strong> A candid walkthrough of your daily operations to find the two or three highest-return workflows worth automating first, and which ones should stay strictly human.</li>
-            <li><strong>Custom Claude &amp; Language-Model Internal Tools:</strong> Focused web utilities, document processors, research assistants, and prompt pipelines tailored to your company's voice, data structure, and approval steps.</li>
-            <li><strong>Sentiment &amp; Competitive Intelligence Pipelines:</strong> Automated systems that read buyer reviews, support notes, and competitor shifts so leadership sees recurring patterns without manually reading hundreds of rows.</li>
-            <li><strong>Team Enablement &amp; Usage Guardrails:</strong> Plain-English policies covering what company data can and cannot connect to personal or enterprise AI agents, paired with live working sessions for your staff.</li>
-          </ul>
+          <h2 id="deliverables" tabindex="-1">What I Build and Deliver</h2>
+          <div class="service-deliverables">
+            <article class="service-deliverable-row">
+              <span class="row-square row-square-blue" aria-hidden="true"></span>
+              <div>
+                <h3>AI Opportunity &amp; Workflow Audits</h3>
+                <p>A candid walkthrough of your daily operations to find the two or three highest-return workflows worth automating first, and which ones should stay strictly human.</p>
+              </div>
+            </article>
 
-          <h2 id="process">How an AI Engagement Runs</h2>
-          <p>
-            Every engagement follows a transparent, no-lock-in rhythm. First, we define one concrete workflow problem and measure how long it takes today. Next, I architect and ship the working tool or workflow inside accounts you own, with mandatory human-in-the-loop approval gates on any external action. Finally, I train your team and hand over clean documentation so you are never trapped paying an agency to keep a script running.
-          </p>
+            <article class="service-deliverable-row">
+              <span class="row-square row-square-yellow" aria-hidden="true"></span>
+              <div>
+                <h3>Custom Claude &amp; Language-Model Internal Tools</h3>
+                <p>Focused web utilities, document processors, research assistants, and prompt pipelines tailored to your company's voice, data structure, and approval steps.</p>
+              </div>
+            </article>
 
-          <div class="takeaway-box" id="reading">
-            <h3>Related Field Notes</h3>
-            <p>
-              Read my frameworks on practical adoption: <a href="../../perspectives/small-business-ai-strategy/">Two Ways Small Businesses Should Actually Use AI</a> and <a href="../../perspectives/end-of-the-blank-prompt-box/">The End of the Blank Prompt Box: How Duet, Dots, and Muse Change AI Adoption</a>.
-            </p>
+            <article class="service-deliverable-row">
+              <span class="row-square row-square-green" aria-hidden="true"></span>
+              <div>
+                <h3>Sentiment &amp; Competitive Intelligence Pipelines</h3>
+                <p>Automated systems that read buyer reviews, support notes, and competitor shifts so leadership sees recurring patterns without manually reading hundreds of rows.</p>
+              </div>
+            </article>
+
+            <article class="service-deliverable-row">
+              <span class="row-square row-square-ink" aria-hidden="true"></span>
+              <div>
+                <h3>Team Enablement &amp; Usage Guardrails</h3>
+                <p>Plain-English policies covering what company data can and cannot connect to personal or enterprise AI agents, paired with live working sessions for your staff.</p>
+              </div>
+            </article>
           </div>
 
-          <h2 id="faq">Common Questions</h2>
+          <h2 id="process" tabindex="-1">How an AI Engagement Runs</h2>
+          <p>
+            Every sprint follows a transparent, no-lock-in rhythm built inside accounts you own.
+          </p>
+          <ol class="process-steps">
+            <li class="process-step">
+              <span class="process-step-num">Step 01</span>
+              <h3>Scope One Bottleneck</h3>
+              <p>We isolate one concrete workflow problem, baseline how many hours it consumes today, and agree on a fixed quote before any work begins.</p>
+            </li>
+            <li class="process-step">
+              <span class="process-step-num">Step 02</span>
+              <h3>Ship Inside Your Stack</h3>
+              <p>I architect and build the tool or automation directly in your accounts, with enterprise API privacy and human-in-the-loop approval gates on external actions.</p>
+            </li>
+            <li class="process-step">
+              <span class="process-step-num">Step 03</span>
+              <h3>Train &amp; Hand Off</h3>
+              <p>I walk your team through live use, deliver plain-English documentation, and hand over clean code so you are never trapped paying an agency to maintain a script.</p>
+            </li>
+          </ol>
+
+          <div class="takeaway-box" id="reading" tabindex="-1">
+            <p class="takeaway-label">Related Field Notes</p>
+            <ul class="related-notes-list">
+              <li>
+                <a href="../../perspectives/small-business-ai-strategy/">Two Ways Small Businesses Should Actually Use AI &rarr;</a>
+                <span class="related-note-meta">AI Strategy · 4 min read</span>
+              </li>
+              <li>
+                <a href="../../perspectives/end-of-the-blank-prompt-box/">The End of the Blank Prompt Box: Duet, Dots, and Muse &rarr;</a>
+                <span class="related-note-meta">Agentic AI · 5 min read</span>
+              </li>
+            </ul>
+          </div>
+
+          <h2 id="faq" tabindex="-1">Common Questions</h2>
           <div class="faq-accordion">
             <details>
               <summary>How do you decide where AI is actually worth building?</summary>
@@ -285,17 +329,32 @@
             </details>
           </div>
 
-          <div class="author-card">
-            <p class="author-card-role">Start a Conversation</p>
-            <h2>Ready to move past AI slide decks?</h2>
-            <p>
-              Tell me which workflow is eating the most hours on your team, or start with a free review of how AI search engines currently represent your business.
-            </p>
-            <div class="btn-row" style="margin-top:0.75rem;">
-              <a href="https://calendar.app.google/w92oda354qmZFzJM7" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Book a 20-Min Intro Call &rarr;</a>
-              <a href="../../seo-aeo-geo-audit/" class="btn btn-secondary">Free Site &amp; AI Search Report</a>
-            </div>
-          </div>
+          <nav class="other-services" aria-label="Other services">
+            <p class="other-services-label">Other Practice Areas</p>
+            <ul class="other-services-grid" role="list">
+              <li>
+                <a href="../digital-marketing/" class="other-service-card">
+                  <span class="other-service-square other-service-square-yellow" aria-hidden="true"></span>
+                  <span class="other-service-title">Digital Marketing &amp; Brand Intelligence</span>
+                  <span class="other-service-desc">SEO, AEO, GEO, acquisition, and clear reporting.</span>
+                </a>
+              </li>
+              <li>
+                <a href="../ios-app-development/" class="other-service-card">
+                  <span class="other-service-square other-service-square-green" aria-hidden="true"></span>
+                  <span class="other-service-title">Mobile App Development</span>
+                  <span class="other-service-desc">Native SwiftUI iOS apps, StoreKit 2, and App Store shipping.</span>
+                </a>
+              </li>
+              <li>
+                <a href="../web-technology-consulting/" class="other-service-card">
+                  <span class="other-service-square other-service-square-ink" aria-hidden="true"></span>
+                  <span class="other-service-title">Web &amp; Technology Consulting</span>
+                  <span class="other-service-desc">Custom sites, AEM/CMS architecture, and team leadership.</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
         </article>
       </div>
     </section>

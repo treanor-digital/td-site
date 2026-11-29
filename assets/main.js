@@ -11,7 +11,7 @@
   }
 
   /* ========================================================================
-     2. Header: full nav at the top, compact on scroll (Exo-style)
+     2. Header: full nav at the top, compact on scroll (TD header pattern)
         At the top of the page the header shows the wordmark and inline
         links. Once the page scrolls, the wordmark folds into the TD mark
         and the links fold into a Menu button that opens a full-screen
@@ -461,5 +461,83 @@
         fields[0]?.focus();
       });
     });
+  }
+
+  /* ========================================================================
+     6. Accessible Sticky Table of Contents Scrollspy (.toc-list)
+        - Native CSS scroll-target-group + :target-current when supported,
+          mirroring aria-current on load, hashchange, and scrollend.
+        - IntersectionObserver fallback toggling .target-current + aria-current
+          for browsers without scroll-target-group (Safari, Firefox).
+     ======================================================================== */
+  const tocList = document.querySelector('.toc-list');
+  if (tocList) {
+    const tocLinks = Array.from(tocList.querySelectorAll('a[href^="#"]'));
+    const tocTargets = tocLinks
+      .map((link) => {
+        const id = link.getAttribute('href')?.slice(1);
+        const target = id ? document.getElementById(id) : null;
+        return target ? { link, target, id } : null;
+      })
+      .filter(Boolean);
+
+    if (tocTargets.length > 0) {
+      if (CSS.supports('scroll-target-group: auto')) {
+        const syncAriaCurrent = () => {
+          const currentLink = tocList.querySelector('a:target-current') || tocTargets[0].link;
+          tocTargets.forEach(({ link }) => {
+            link.setAttribute('aria-current', link === currentLink ? 'true' : 'false');
+          });
+        };
+        syncAriaCurrent();
+        document.addEventListener('scrollend', syncAriaCurrent, { passive: true });
+        window.addEventListener('hashchange', syncAriaCurrent);
+      } else {
+        const setActive = (activeId) => {
+          tocTargets.forEach(({ link, id }) => {
+            const isActive = id === activeId;
+            link.classList.toggle('target-current', isActive);
+            link.setAttribute('aria-current', String(isActive));
+          });
+        };
+
+        setActive(tocTargets[0].id);
+
+        const visibleIds = new Set();
+        const tocObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) visibleIds.add(entry.target.id);
+              else visibleIds.delete(entry.target.id);
+            });
+
+            // Prefer the first intersecting target in document order; if scrolled past all,
+            // fall back to the last target whose top edge is above the reading line.
+            const firstVisible = tocTargets.find(({ id }) => visibleIds.has(id));
+            if (firstVisible) {
+              setActive(firstVisible.id);
+              return;
+            }
+            const readingLine = window.innerHeight * 0.35;
+            let lastPassed = tocTargets[0];
+            for (const item of tocTargets) {
+              if (item.target.getBoundingClientRect().top <= readingLine) {
+                lastPassed = item;
+              }
+            }
+            setActive(lastPassed.id);
+          },
+          { rootMargin: '-12% 0px -60% 0px', threshold: 0 }
+        );
+
+        tocTargets.forEach(({ target }) => tocObserver.observe(target));
+        tocLinks.forEach((link) => {
+          link.addEventListener('click', () => {
+            const id = link.getAttribute('href')?.slice(1);
+            if (id) setActive(id);
+          });
+        });
+      }
+    }
   }
 })();

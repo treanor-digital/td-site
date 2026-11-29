@@ -11,9 +11,9 @@ The treanordigital.com website. Static HTML, CSS and JS, no build step, deployed
 
 ## Design
 
-v8 uses the 07 Exo direction (Exo Ape inspired): ink `#101114` / `#16181C`, warm off-white `#E6E2DC`, light ground `#F4F4F2`, signal orange `#ED3F1C` for small square markers only. One typeface, Inter Tight (self-hosted variable woff2, SIL OFL). Tokens live at the top of `assets/style.css`.
+Uses the Treanor Digital (TD) design system: ink `#101114` / `#16181C`, warm off-white `#E6E2DC`, pure white `#FFFFFF` and gallery stone `#F3F3F1` grounds, with square accent markers (`#ED3F1C`, `#1D63D5`, `#F0B400`, `#1B8A5A`). One typeface, Inter Tight (self-hosted variable woff2, SIL OFL). Tokens live at the top of `assets/style.css`.
 
-Hero and about photos are Unsplash placeholders (corridor by Paul Hanaoka, desk by Nikita Kachanovsky) until real workspace photos replace them.
+Homepage hero and footer photos are Unsplash placeholders until final licensed assets replace them. About and menu photos use Detroit Skyline at Night (William Duggan, Unsplash).
 
 ## Local preview
 

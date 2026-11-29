@@ -75,7 +75,7 @@
             "name": "Who owns the Xcode source code and App Store account?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "You do. Every project ships in your Git repository and publishes under your Apple Developer account so you retain 100% ownership of the codebase, signing certificates, and customer relationship."
+              "text": "You do. Every project ships in your Git repository and publishes under your Apple Developer account so you retain 100% ownership of the codebase, signing certificates, and user relationship."
             }
           },
           {
@@ -175,7 +175,7 @@
   </header>
 
   <main>
-    <section class="band-noir subpage-hero has-strip">
+    <section id="top" class="band-noir subpage-hero">
       <div class="container">
         <div class="subpage-crumb">
           <a href="../../#services">&larr; Back to Services</a>
@@ -191,13 +191,6 @@
           <span>Ownership: 100% Client Codebase</span>
         </div>
       </div>
-      <figure class="service-strip">
-        <picture>
-          <source type="image/webp" srcset="../../assets/images/service-ios-1200.webp 1200w, ../../assets/images/service-ios-2400.webp 2400w" sizes="100vw" />
-          <img src="../../assets/images/service-ios-1200.jpg" alt="A hand holding an iPhone showing the ASE A-Series Prep study hub over a dark desk" width="1200" height="800" decoding="async" style="object-position:58% 45%" />
-        </picture>
-        <figcaption>Photo: Kelly Sikkema on Unsplash · App screen: ASE A-Series Prep</figcaption>
-      </figure>
     </section>
 
     <section class="band-chalk section">
@@ -207,13 +200,14 @@
           <ol class="toc-list">
             <li><a href="#approach">Why native SwiftUI</a></li>
             <li><a href="#capabilities">What I engineer</a></li>
+            <li><a href="#process">How builds run</a></li>
             <li><a href="#proof">iOS product in development</a></li>
             <li><a href="#faq">Common questions</a></li>
           </ol>
         </aside>
 
         <article class="prose-body">
-          <h2 id="approach">Clean Native Software Without Agency Overhead</h2>
+          <h2 id="approach" tabindex="-1">Clean Native Software Without Agency Overhead</h2>
           <p>
             Mobile projects routinely double in cost when design, architecture, iOS engineering, and App Store compliance get split across four people who barely talk. I handle the full loop directly: scoping the product, designing clean Apple-native SwiftUI screens, building resilient local storage, and guiding the build cleanly through App Review.
           </p>
@@ -221,16 +215,66 @@
             The result is faster iteration, zero fragile wrapper layers, and an app that feels right at home on modern iPhones and iPads.
           </p>
 
-          <h2 id="capabilities">What I Engineer</h2>
-          <ul>
-            <li><strong>Native Swift &amp; SwiftUI Applications:</strong> Modern iOS 17+ interfaces built with clean state management, accessibility support, and responsive layouts.</li>
-            <li><strong>Offline-Capable Local Storage:</strong> Apps engineered to work reliably in shops, job sites, and travel settings without requiring constant Wi-Fi or unnecessary cloud accounts.</li>
-            <li><strong>StoreKit 2 Purchases &amp; Entitlements:</strong> Clean one-time unlocks, bundles, upgrade credits, or subscriptions with automatic receipt verification and one-tap Restore Purchases.</li>
-            <li><strong>App Store Readiness &amp; Support Infrastructure:</strong> Privacy Manifests, App Store Guideline 1.5 support pages, privacy policies, screenshots, and review submission prep.</li>
-          </ul>
+          <h2 id="capabilities" tabindex="-1">What I Engineer</h2>
+          <div class="service-deliverables">
+            <article class="service-deliverable-row">
+              <span class="row-square row-square-blue" aria-hidden="true"></span>
+              <div>
+                <h3>Native Swift &amp; SwiftUI Applications</h3>
+                <p>Modern iOS 17+ interfaces built with clean state management, accessibility support, and responsive layouts.</p>
+              </div>
+            </article>
 
-          <div class="takeaway-box" id="proof">
-            <h3>In Development: ASE A-Series Certification Prep</h3>
+            <article class="service-deliverable-row">
+              <span class="row-square row-square-yellow" aria-hidden="true"></span>
+              <div>
+                <h3>Offline-Capable Local Storage</h3>
+                <p>Apps engineered to work reliably in shops, job sites, and travel settings without requiring constant Wi-Fi or unnecessary cloud accounts.</p>
+              </div>
+            </article>
+
+            <article class="service-deliverable-row">
+              <span class="row-square row-square-green" aria-hidden="true"></span>
+              <div>
+                <h3>StoreKit 2 Purchases &amp; Entitlements</h3>
+                <p>Clean one-time unlocks, bundles, upgrade credits, or subscriptions with automatic receipt verification and one-tap Restore Purchases.</p>
+              </div>
+            </article>
+
+            <article class="service-deliverable-row">
+              <span class="row-square row-square-ink" aria-hidden="true"></span>
+              <div>
+                <h3>App Store Readiness &amp; Support Infrastructure</h3>
+                <p>Privacy Manifests, App Store Guideline 1.5 support pages, privacy policies, screenshots, and review submission prep.</p>
+              </div>
+            </article>
+          </div>
+
+          <h2 id="process" tabindex="-1">How an iOS Build Runs</h2>
+          <p>
+            One senior engineer from architecture through App Review, shipped directly in your repository and Apple Developer account.
+          </p>
+          <ol class="process-steps">
+            <li class="process-step">
+              <span class="process-step-num">Step 01</span>
+              <h3>Scope &amp; Architecture</h3>
+              <p>We map core user flows, offline data needs, and monetization upfront so every screen serves a real job before Xcode opens.</p>
+            </li>
+            <li class="process-step">
+              <span class="process-step-num">Step 02</span>
+              <h3>Build Native in SwiftUI</h3>
+              <p>I build iteratively with TestFlight milestones so you can test real builds on your own iPhone and adjust details early.</p>
+            </li>
+            <li class="process-step">
+              <span class="process-step-num">Step 03</span>
+              <h3>App Review &amp; Handoff</h3>
+              <p>I configure StoreKit 2, Privacy Manifests, and support pages, guide the build through App Review, and hand over a clean Git repo.</p>
+            </li>
+          </ol>
+
+          <div class="takeaway-box" id="proof" tabindex="-1">
+            <p class="takeaway-label">In Development · iOS</p>
+            <h3>ASE A-Series Certification Prep</h3>
             <p>
               Want to inspect the craft directly? <strong>ASE A-Series Certification Prep</strong> is a native SwiftUI study suite I am building end to end for working automotive technicians (in development, coming to iPhone), covering all nine A1 through A9 exams with timed mock exams modeled on official question counts and time limits, offline shop references, and StoreKit 2 one-time unlocks.
             </p>
@@ -239,7 +283,7 @@
             </p>
           </div>
 
-          <h2 id="faq">Common Questions</h2>
+          <h2 id="faq" tabindex="-1">Common Questions</h2>
           <div class="faq-accordion">
             <details>
               <summary>Why build natively in Swift and SwiftUI instead of a cross-platform wrapper?</summary>
@@ -250,7 +294,7 @@
             <details>
               <summary>Who owns the Xcode source code and App Store account?</summary>
               <div class="faq-answer">
-                <p>You do. Every project ships in your Git repository and publishes under your Apple Developer account so you retain 100% ownership of the codebase, signing certificates, and customer relationship.</p>
+                <p>You do. Every project ships in your Git repository and publishes under your Apple Developer account so you retain 100% ownership of the codebase, signing certificates, and user relationship.</p>
               </div>
             </details>
             <details>
@@ -267,17 +311,32 @@
             </details>
           </div>
 
-          <div class="author-card">
-            <p class="author-card-role">Build an iOS Product</p>
-            <h2>Have an iPhone or iPad app concept to scope?</h2>
-            <p>
-              Share what the app needs to do and who uses it. I will reply personally within one business day with candid thoughts on scope and architecture.
-            </p>
-            <div class="btn-row" style="margin-top:0.75rem;">
-              <a href="https://calendar.app.google/w92oda354qmZFzJM7" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Book a 20-Min Intro Call &rarr;</a>
-              <a href="../../#contact" class="btn btn-secondary">Scope an iOS Build Sprint</a>
-            </div>
-          </div>
+          <nav class="other-services" aria-label="Other services">
+            <p class="other-services-label">Other Practice Areas</p>
+            <ul class="other-services-grid" role="list">
+              <li>
+                <a href="../ai-consulting/" class="other-service-card">
+                  <span class="other-service-square other-service-square-blue" aria-hidden="true"></span>
+                  <span class="other-service-title">AI Strategy &amp; Implementation</span>
+                  <span class="other-service-desc">Workflow audits, custom Claude/LLM tools, and team training.</span>
+                </a>
+              </li>
+              <li>
+                <a href="../digital-marketing/" class="other-service-card">
+                  <span class="other-service-square other-service-square-yellow" aria-hidden="true"></span>
+                  <span class="other-service-title">Digital Marketing &amp; Brand Intelligence</span>
+                  <span class="other-service-desc">SEO, AEO, GEO, acquisition, and clear reporting.</span>
+                </a>
+              </li>
+              <li>
+                <a href="../web-technology-consulting/" class="other-service-card">
+                  <span class="other-service-square other-service-square-ink" aria-hidden="true"></span>
+                  <span class="other-service-title">Web &amp; Technology Consulting</span>
+                  <span class="other-service-desc">Custom sites, AEM/CMS architecture, and team leadership.</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
         </article>
       </div>
     </section>

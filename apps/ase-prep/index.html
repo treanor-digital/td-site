@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ASE A-Series Certification Prep iOS App &amp; Support | Treanor Digital</title>
-  <meta name="description" content="Native SwiftUI iOS study suite for ASE A1 through A9 automotive technician certification exams, in development and coming to iPhone. Timed mock exams modeled on official question counts and time limits, offline shop references, and one-time pricing." />
+  <title>ASE A-Series Prep iOS App &amp; Support | Treanor Digital</title>
+  <meta name="description" content="Native SwiftUI iOS study app for ASE A1 through A9 exams. Timed mock exams, offline shop references, and one-time pricing with no subscriptions." />
   <link rel="canonical" href="https://www.treanordigital.com/apps/ase-prep/" />
   <link rel="icon" href="../../favicon.ico" sizes="any" />
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
@@ -187,7 +187,7 @@
 
   <main>
     <!-- 01 · APP HERO (ATELIER NOIR SHOWCASE) -->
-    <section class="band-noir subpage-hero">
+    <section id="top" class="band-noir subpage-hero">
       <div class="container">
 
         <div class="app-hero-grid">
@@ -239,81 +239,59 @@
       </div>
     </section>
 
-    <!-- 02 · CORE CAPABILITIES -->
+    <!-- 02 · CORE CAPABILITIES (TD DISPLAY HEADER + EDITORIAL ROWS) -->
     <section class="band-chalk section">
       <div class="container">
-        <div class="section-header reveal-item">
-          <div>
+        <div class="display-header reveal-item">
+          <p class="display-word" aria-hidden="true">Features</p>
+          <div class="display-aside">
             <p class="eyebrow">Inside the App</p>
             <h2>Designed around <em>how technicians actually study.</em></h2>
+            <p class="lead">
+              No bloated accounts, no ads, and no subscription traps. Open the app between bays, run a 10-question diagnostic drill, or sit for a full timed mock exam.
+            </p>
           </div>
-          <p class="lead">
-            No bloated accounts, no ads, and no subscription traps. Open the app between bays, run a 10-question diagnostic drill, or sit for a full timed mock exam.
-          </p>
         </div>
 
-        <div class="cards-2">
-          <article class="service-card reveal-item">
-            <svg class="service-icon" width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-              <line x1="16" y1="5" x2="24" y2="5" stroke="#111111" stroke-width="1.35"/>
-              <line x1="20" y1="5" x2="20" y2="9" stroke="#575550" stroke-width="1.35"/>
-              <line x1="29.5" y1="11.5" x2="32" y2="9" stroke="#575550" stroke-width="1.35"/>
-              <circle cx="20" cy="22" r="13" stroke="#111111" stroke-width="1.35"/>
-              <line x1="20" y1="12" x2="20" y2="14" stroke="#575550" stroke-width="1.25"/>
-              <line x1="20" y1="30" x2="20" y2="32" stroke="#575550" stroke-width="1.25"/>
-              <line x1="10" y1="22" x2="12" y2="22" stroke="#575550" stroke-width="1.25"/>
-              <line x1="28" y1="22" x2="30" y2="22" stroke="#575550" stroke-width="1.25"/>
-              <polyline points="20,15 20,22 25.5,25" stroke="#111111" stroke-width="1.4"/>
-              <circle cx="20" cy="22" r="1.5" fill="#111111"/>
-            </svg>
+        <div class="service-rows">
+          <article class="service-row service-row-feature reveal-item">
+            <span class="row-square row-square-blue" aria-hidden="true"></span>
             <h3>Timed Mock Exams</h3>
-            <p class="service-desc">
-              Domain-weighted mock exams modeled on official ASE A-series question counts and time limits. Includes Flag for Review, a quick-jump Question Navigator grid, and post-exam section scoring against the 70% passing benchmark.
-            </p>
+            <div class="row-body">
+              <p class="service-desc">
+                Domain-weighted mock exams modeled on official ASE A-series question counts and time limits. Includes Flag for Review, a quick-jump Question Navigator grid, and post-exam section scoring against the 70% passing benchmark.
+              </p>
+            </div>
           </article>
 
-          <article class="service-card reveal-item">
-            <svg class="service-icon" width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-              <path d="M11 10 V6 H34 V26 H30" stroke="#575550" stroke-width="1.35"/>
-              <rect x="6" y="11" width="23" height="23" stroke="#111111" stroke-width="1.35"/>
-              <polyline points="11.5,19 14,21.5 18.5,16.5" stroke="#111111" stroke-width="1.4"/>
-              <line x1="21" y1="19" x2="25" y2="19" stroke="#575550" stroke-width="1.35"/>
-              <line x1="11.5" y1="26.5" x2="25" y2="26.5" stroke="#575550" stroke-width="1.35"/>
-            </svg>
+          <article class="service-row service-row-feature reveal-item">
+            <span class="row-square row-square-yellow" aria-hidden="true"></span>
             <h3>Interactive Study Mode &amp; Shop Tips</h3>
-            <p class="service-desc">
-              Run Quick 10 drills, Weakest Domain sessions, Missed Question reviews, or full 250-question shuffled banks with instant explanations covering both the correct answer and every distractor.
-            </p>
+            <div class="row-body">
+              <p class="service-desc">
+                Run Quick 10 drills, Weakest Domain sessions, Missed Question reviews, or full 250-question shuffled banks with instant explanations covering both the correct answer and every distractor.
+              </p>
+            </div>
           </article>
 
-          <article class="service-card reveal-item">
-            <svg class="service-icon" width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-              <circle cx="20" cy="20" r="14" stroke="#575550" stroke-width="1.25" stroke-dasharray="3 3"/>
-              <path d="M20 6 A14 14 0 1 1 6.7 24.4" stroke="#111111" stroke-width="1.5"/>
-              <polyline points="14.5,20.5 18.5,24.5 26,16" stroke="#111111" stroke-width="1.45"/>
-            </svg>
+          <article class="service-row service-row-feature reveal-item">
+            <span class="row-square row-square-green" aria-hidden="true"></span>
             <h3>Per-Exam Mastery &amp; Readiness Tracking</h3>
-            <p class="service-desc">
-              Switch between A1 through A9 in one tap. Readiness rings, section-by-section mastery bars, bookmarks, and historical exam logs persist locally on your device for each certification separately.
-            </p>
+            <div class="row-body">
+              <p class="service-desc">
+                Switch between A1 through A9 in one tap. Readiness rings, section-by-section mastery bars, bookmarks, and historical exam logs persist locally on your device for each certification separately.
+              </p>
+            </div>
           </article>
 
-          <article class="service-card reveal-item">
-            <svg class="service-icon" width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-              <path d="M20 10 C17 8.5 12.5 8 5.5 8.5 V30.5 C12.5 30 17 30.5 20 32" stroke="#111111" stroke-width="1.35"/>
-              <path d="M20 10 C23 8.5 27.5 8 34.5 8.5 V30.5 C27.5 30 23 30.5 20 32" stroke="#111111" stroke-width="1.35"/>
-              <line x1="20" y1="10" x2="20" y2="32" stroke="#575550" stroke-width="1.35"/>
-              <line x1="9.5" y1="15" x2="16" y2="15.5" stroke="#575550" stroke-width="1.25"/>
-              <line x1="9.5" y1="20" x2="16" y2="20.5" stroke="#575550" stroke-width="1.25"/>
-              <line x1="9.5" y1="25" x2="14.5" y2="25.3" stroke="#575550" stroke-width="1.25"/>
-              <line x1="24" y1="15.5" x2="30.5" y2="15" stroke="#575550" stroke-width="1.25"/>
-              <line x1="24" y1="20.5" x2="30.5" y2="20" stroke="#575550" stroke-width="1.25"/>
-              <line x1="24" y1="25.3" x2="29" y2="25" stroke="#111111" stroke-width="1.25"/>
-            </svg>
+          <article class="service-row service-row-feature reveal-item">
+            <span class="row-square row-square-ink" aria-hidden="true"></span>
             <h3>Offline Shop Reference &amp; Prep Guide</h3>
-            <p class="service-desc">
-              Quick-lookup diagnostic tables for intake manifold vacuum gauges, cylinder leak-down isolation, high-yield A1 through A9 formulas, and step-by-step Prometric registration guidance.
-            </p>
+            <div class="row-body">
+              <p class="service-desc">
+                Quick-lookup diagnostic tables for intake manifold vacuum gauges, cylinder leak-down isolation, high-yield A1 through A9 formulas, and step-by-step Prometric registration guidance.
+              </p>
+            </div>
           </article>
         </div>
       </div>
@@ -332,7 +310,7 @@
           </p>
         </div>
 
-        <div tabindex="0" role="region" aria-labelledby="ase-exams-caption" class="table-wrapper">
+        <div tabindex="0" role="region" aria-labelledby="ase-exams-caption" class="table-wrapper reveal-item">
           <table class="data-table" style="--label-2: 'Certification'; --label-3: 'Official Qs'; --label-4: 'Time Limit'; --label-5: 'Question Bank';">
             <caption id="ase-exams-caption">ASE A1 through A9 Exam Blueprints &amp; Question Bank Coverage</caption>
             <thead>
@@ -350,63 +328,63 @@
                 <td>Engine Repair</td>
                 <td>55 (45 scored)</td>
                 <td>75 min</td>
-                <td>250 Qs</td>
+                <td><span class="bank-status">250 Qs · Full Audited Bank</span></td>
               </tr>
               <tr>
                 <th scope="row">A2</th>
                 <td>Automatic Transmission / Transaxle</td>
                 <td>55 (45 scored)</td>
                 <td>75 min</td>
-                <td>250 Qs (Full Audited Bank)</td>
+                <td><span class="bank-status">250 Qs · Full Audited Bank</span></td>
               </tr>
               <tr>
                 <th scope="row">A3</th>
                 <td>Manual Drive Train &amp; Axles</td>
                 <td>50 (40 scored)</td>
                 <td>60 min</td>
-                <td>250 Qs (Full Audited Bank)</td>
+                <td><span class="bank-status">250 Qs · Full Audited Bank</span></td>
               </tr>
               <tr>
                 <th scope="row">A4</th>
                 <td>Suspension &amp; Steering</td>
                 <td>50 (40 scored)</td>
                 <td>60 min</td>
-                <td>Diagnostic Pack (Full Bank Expanding)</td>
+                <td><span class="bank-status bank-status-expanding">Diagnostic Pack · Expanding</span></td>
               </tr>
               <tr>
                 <th scope="row">A5</th>
                 <td>Brakes</td>
                 <td>55 (45 scored)</td>
                 <td>75 min</td>
-                <td>Diagnostic Pack (Full Bank Expanding)</td>
+                <td><span class="bank-status bank-status-expanding">Diagnostic Pack · Expanding</span></td>
               </tr>
               <tr>
                 <th scope="row">A6</th>
                 <td>Electrical / Electronic Systems</td>
                 <td>60 (50 scored)</td>
                 <td>90 min</td>
-                <td>Diagnostic Pack (Full Bank Expanding)</td>
+                <td><span class="bank-status bank-status-expanding">Diagnostic Pack · Expanding</span></td>
               </tr>
               <tr>
                 <th scope="row">A7</th>
                 <td>Heating &amp; Air Conditioning</td>
                 <td>60 (50 scored)</td>
                 <td>75 min</td>
-                <td>Diagnostic Pack (Full Bank Expanding)</td>
+                <td><span class="bank-status bank-status-expanding">Diagnostic Pack · Expanding</span></td>
               </tr>
               <tr>
                 <th scope="row">A8</th>
                 <td>Engine Performance</td>
                 <td>60 (50 scored)</td>
                 <td>75 min</td>
-                <td>Diagnostic Pack (Full Bank Expanding)</td>
+                <td><span class="bank-status bank-status-expanding">Diagnostic Pack · Expanding</span></td>
               </tr>
               <tr>
                 <th scope="row">A9</th>
                 <td>Light Vehicle Diesel Engines</td>
                 <td>60 (50 scored)</td>
                 <td>75 min</td>
-                <td>Diagnostic Pack (Full Bank Expanding)</td>
+                <td><span class="bank-status bank-status-expanding">Diagnostic Pack · Expanding</span></td>
               </tr>
             </tbody>
           </table>
@@ -414,8 +392,8 @@
       </div>
     </section>
 
-    <!-- 04 · TRANSPARENT ONE-TIME PRICING -->
-    <section class="band-chalk section">
+    <!-- 04 · TRANSPARENT ONE-TIME PRICING (DARK INK SHOWCASE BAND) -->
+    <section class="band-noir section">
       <div class="container">
         <div class="section-header reveal-item">
           <div>
@@ -430,13 +408,7 @@
         <div class="cards-3">
           <article class="service-card reveal-item">
             <div class="engagement-top">
-              <svg class="service-icon" width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-                <rect x="6" y="7" width="28" height="26" stroke="#575550" stroke-width="1.35"/>
-                <polyline points="11,22 15.5,22 18,15.5 22,25.5 24.5,20 29,20" stroke="#111111" stroke-width="1.4"/>
-                <circle cx="11" cy="12" r="1.25" fill="#111111"/>
-                <line x1="15" y1="12" x2="29" y2="12" stroke="#575550" stroke-width="1.25"/>
-              </svg>
-              <span class="engagement-tag">Included</span>
+              <span class="engagement-tag engagement-tag-blue">Included · Free</span>
             </div>
             <h3>Free Diagnostic Tier</h3>
             <p class="app-price">$0</p>
@@ -449,13 +421,7 @@
 
           <article class="service-card reveal-item">
             <div class="engagement-top">
-              <svg class="service-icon" width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-                <path d="M14 18 V12 A6 6 0 0 1 25.8 10.5" stroke="#575550" stroke-width="1.35"/>
-                <rect x="9" y="18" width="22" height="16" stroke="#111111" stroke-width="1.35"/>
-                <circle cx="20" cy="24.5" r="2" stroke="#111111" stroke-width="1.35"/>
-                <line x1="20" y1="26.5" x2="20" y2="30" stroke="#575550" stroke-width="1.35"/>
-              </svg>
-              <span class="engagement-tag">One-Time</span>
+              <span class="engagement-tag engagement-tag-yellow">One-Time Unlock</span>
             </div>
             <h3>Single Exam Unlock</h3>
             <p class="app-price">$9.99</p>
@@ -466,20 +432,9 @@
             </ul>
           </article>
 
-          <article class="service-card reveal-item">
+          <article class="service-card service-card-featured reveal-item">
             <div class="engagement-top">
-              <svg class="service-icon" width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-                <rect x="6" y="6" width="7.5" height="7.5" stroke="#111111" stroke-width="1.3"/>
-                <rect x="16.25" y="6" width="7.5" height="7.5" stroke="#575550" stroke-width="1.3"/>
-                <rect x="26.5" y="6" width="7.5" height="7.5" stroke="#111111" stroke-width="1.3"/>
-                <rect x="6" y="16.25" width="7.5" height="7.5" stroke="#575550" stroke-width="1.3"/>
-                <rect x="16.25" y="16.25" width="7.5" height="7.5" stroke="#111111" stroke-width="1.35"/>
-                <rect x="26.5" y="16.25" width="7.5" height="7.5" stroke="#575550" stroke-width="1.3"/>
-                <rect x="6" y="26.5" width="7.5" height="7.5" stroke="#111111" stroke-width="1.3"/>
-                <rect x="16.25" y="26.5" width="7.5" height="7.5" stroke="#575550" stroke-width="1.3"/>
-                <rect x="26.5" y="26.5" width="7.5" height="7.5" stroke="#111111" stroke-width="1.3"/>
-              </svg>
-              <span class="engagement-tag">Best Value · One-Time</span>
+              <span class="engagement-tag engagement-tag-green">Best Value · One-Time</span>
             </div>
             <h3>ASE Master Tech Bundle</h3>
             <p class="app-price">$39.99</p>
@@ -534,11 +489,15 @@
           </div>
 
           <div class="contact-details">
-            <a href="mailto:kevin.treanor@treanordigital.com?subject=ASE%20Prep%20App%20Support">kevin.treanor@treanordigital.com</a>
+            <div class="contact-copy-row">
+              <a href="mailto:kevin.treanor@treanordigital.com?subject=ASE%20Prep%20App%20Support">kevin.treanor@treanordigital.com</a>
+              <button type="button" class="channel-pill" data-copy-text="kevin.treanor@treanordigital.com">Copy</button>
+            </div>
             <address class="contact-locations">
               Treanor Digital LLC<br />
               Monroe, MI 48162
             </address>
+            <span class="visually-hidden" role="status" aria-live="polite" id="copyStatus"></span>
           </div>
         </div>
 
@@ -546,7 +505,7 @@
           <div id="supportSuccess" class="form-success" role="status" aria-live="polite" tabindex="-1" hidden>
             <h3>Support message received.</h3>
             <p>
-              Thank you for writing. Kevin will review your note and reply within one business day.
+              Thank you for writing. I will review your note and reply personally within one business day.
             </p>
             <button type="button" id="supportReset" class="btn btn-secondary">Send Another Message</button>
           </div>
@@ -565,7 +524,7 @@
             novalidate
           >
             <h3 id="support-form-heading">Contact App Support</h3>
-            <p style="color:var(--td-graphite); font-size:0.9375rem; margin-block-end:1.5rem;">
+            <p style="color:var(--mute-2); font-size:0.9375rem; margin-block-end:1.5rem;">
               Direct developer support for ASE A-Series Prep, launch notifications, or technical question feedback.
             </p>
             <input type="hidden" name="form-name" value="ase-prep-support" />
@@ -617,7 +576,7 @@
             </div>
 
             <div class="form-field">
-              <label for="supportMessage">How can we assist? <span aria-hidden="true">*</span></label>
+              <label for="supportMessage">What can I look into? <span aria-hidden="true">*</span></label>
               <textarea
                 id="supportMessage"
                 name="message"

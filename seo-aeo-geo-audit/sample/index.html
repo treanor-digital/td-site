@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sample Site &amp; AI Search Report (SEO/AEO/GEO) | Treanor Digital</title>
+  <title>Sample Site &amp; AI Search Report | Treanor Digital</title>
   <meta name="description" content="Preview an anonymized Site &amp; AI Search Report from Treanor Digital showing design, SEO, AEO, and GEO findings plus a prioritized 30-day action plan." />
   <link rel="canonical" href="https://www.treanordigital.com/seo-aeo-geo-audit/sample/" />
   <link rel="icon" href="../../favicon.ico" sizes="any" />
@@ -133,7 +133,7 @@
   </header>
 
   <main>
-    <section class="band-noir subpage-hero">
+    <section id="top" class="band-noir subpage-hero">
       <div class="container">
         <div class="subpage-crumb">
           <a href="../">&larr; Back to Free Site &amp; AI Search Report</a>
@@ -166,8 +166,8 @@
         </aside>
 
         <article class="prose-body">
-          <div class="takeaway-box" id="scorecard">
-            <h3>Executive Summary (Sample)</h3>
+          <div class="takeaway-box" id="scorecard" tabindex="-1">
+            <p class="takeaway-label">Executive Summary · Sample</p>
             <p>
               The company has a strong 20-year local reputation and steady referral work, yet its website currently hides what it does best behind a generic template. Search engines only index one catch-all services page, and AI assistants (ChatGPT, Claude, and Perplexity) cite two smaller competitors first because those competitors publish clear service pages, structured local data, and direct answers to buyer questions.
             </p>
@@ -213,7 +213,7 @@
             </table>
           </div>
 
-          <h2 id="design">1. Design, Messaging &amp; Conversion</h2>
+          <h2 id="design" tabindex="-1">1. Design, Messaging &amp; Conversion</h2>
           <p>
             A first-time visitor arriving on mobile takes nearly ten seconds to confirm which commercial services the company actually handles and which counties it covers. The primary inquiry form asks nine required questions on a separate page, causing unnecessary drop-off for quick estimate requests.
           </p>
@@ -223,7 +223,7 @@
             <li><strong>Two conversion paths:</strong> Cut the quote form to four fields and add a secondary direct scheduling or callback link for urgent commercial buyers.</li>
           </ul>
 
-          <h2 id="seo">2. Technical SEO &amp; Crawl Hygiene</h2>
+          <h2 id="seo" tabindex="-1">2. Technical SEO &amp; Crawl Hygiene</h2>
           <p>
             The site loads cleanly over HTTPS and has no crawl blocks, which is a good baseline. However, three structural issues hold back local rankings:
           </p>
@@ -233,7 +233,7 @@
             <li><strong>Missing local area signals:</strong> Footer and contact pages mention only one town, leaving surrounding service counties invisible to regional search queries.</li>
           </ul>
 
-          <h2 id="aeo">3. Answer Engine Optimization (AEO)</h2>
+          <h2 id="aeo" tabindex="-1">3. Answer Engine Optimization (AEO)</h2>
           <p>
             Google AI Overviews and voice/answer tools pull concise, self-contained explanations. Right now, none of the site's headings are framed around the questions buyers actually ask before calling (emergency response times, preventative maintenance contracts, equipment brands serviced, or service territory).
           </p>
@@ -242,7 +242,7 @@
             <li><strong>Ship a linked JSON-LD graph:</strong> Connect <code>WebSite</code>, <code>LocalBusiness</code>, <code>Service</code>, and <code>FAQPage</code> nodes via <code>@id</code> so crawlers verify your exact service area, phone number, and offerings without guessing.</li>
           </ul>
 
-          <h2 id="geo">4. Generative Engine Optimization (GEO)</h2>
+          <h2 id="geo" tabindex="-1">4. Generative Engine Optimization (GEO)</h2>
           <p>
             I tested four realistic buyer prompts across ChatGPT, Perplexity, Claude, and Google AI Overviews (for example: <em>"Who are the most reliable commercial mechanical contractors near Monroe and Downriver Michigan?"</em>).
           </p>
@@ -286,23 +286,34 @@
             <strong>How to fix GEO standing:</strong> Publish the exact same one-sentence company description across your website, Google Business Profile, LinkedIn Company Page, and local chamber profiles; confirm <code>robots.txt</code> allows <code>GPTBot</code>, <code>ClaudeBot</code>, and <code>PerplexityBot</code>; and add a clean <code>/llms.txt</code> index pointing directly to your core service pages.
           </p>
 
-          <h2 id="plan">Prioritized 30-Day Action Plan</h2>
-          <ol>
-            <li><strong>Week 1 (Quick Wins):</strong> Fix homepage title/meta/H1, compress hero images, shorten the contact form, and verify <code>robots.txt</code> + <code>sitemap.xml</code> in Google Search Console and Bing Webmaster Tools.</li>
-            <li><strong>Weeks 2 to 3 (Core Architecture):</strong> Publish dedicated service pages with 4-question buyer FAQs, deploy linked Schema.org JSON-LD + <code>llms.txt</code>, and align Google Business Profile service areas.</li>
-            <li><strong>Week 4+ (Ongoing Proof):</strong> Request 5 recent client Google reviews mentioning specific services performed, and publish one practical buyer guide per month targeting real pre-sale questions.</li>
+          <h2 id="plan" tabindex="-1">Prioritized 30-Day Action Plan</h2>
+          <ol class="process-steps">
+            <li class="process-step">
+              <span class="process-step-num">Week 1</span>
+              <h3>Quick Wins</h3>
+              <p>Fix homepage title, meta, and H1, compress hero media, shorten the contact form, and verify <code>robots.txt</code> and <code>sitemap.xml</code> in Search Console and Bing.</p>
+            </li>
+            <li class="process-step">
+              <span class="process-step-num">Weeks 2 to 3</span>
+              <h3>Core Architecture</h3>
+              <p>Publish dedicated service pages with 4-question buyer FAQs, deploy linked Schema.org JSON-LD plus <code>llms.txt</code>, and align Google Business Profile service areas.</p>
+            </li>
+            <li class="process-step">
+              <span class="process-step-num">Week 4+</span>
+              <h3>Ongoing Proof</h3>
+              <p>Request 5 recent client Google reviews naming specific services performed, and publish one practical buyer guide per month answering real pre-sale questions.</p>
+            </li>
           </ol>
 
-          <div class="author-card">
-            <p class="author-card-role">Your Turn</p>
-            <h2>Want this exact review for your own website?</h2>
+          <div class="takeaway-box" style="margin-block-start:3.5rem;">
+            <p class="takeaway-label">Your Turn</p>
+            <h3>Want this exact review for your own website?</h3>
             <p>
               Drop your URL and I will prepare a private Site &amp; AI Search Report covering your actual pages, search standing, and AI platform visibility within five business days, free with zero obligation.
             </p>
-            <div class="btn-row" style="margin-top:0.85rem;">
-              <a href="../#request" class="btn btn-primary">Request Your Free Report</a>
-              <a href="https://calendar.app.google/w92oda354qmZFzJM7" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Book a 20-Min Intro Call &rarr;</a>
-            </div>
+            <p style="margin-top:0.85rem;">
+              <a href="../#request" class="link-cta">Request Your Free Report &rarr;</a>
+            </p>
           </div>
         </article>
       </div>
