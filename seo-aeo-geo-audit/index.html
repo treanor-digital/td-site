@@ -31,7 +31,7 @@
   <!-- Self-Hosted Hero Font Preload -->
   <link rel="preload" href="../assets/fonts/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin />
 
-  <link rel="stylesheet" href="../assets/style.css" />
+  <link rel="stylesheet" href="../assets/style.css?v=20261201-report" />
 
   <!-- Structured Data: Service + Offer + FAQPage + BreadcrumbList -->
   <script type="application/ld+json">
@@ -326,7 +326,7 @@
           >
             <h3 id="audit-form-heading">Free Site &amp; AI Search Report</h3>
             <p style="color:var(--mute-2); font-size:0.9375rem; margin-block-end:1.5rem;">
-              Three quick fields. No mailing lists.
+              No mailing lists.
             </p>
             <input type="hidden" name="form-name" value="audit-request" />
             <div class="visually-hidden" aria-hidden="true">
@@ -349,7 +349,7 @@
             </div>
 
             <div class="form-field">
-              <label for="auditEmail">Work Email <span aria-hidden="true">*</span></label>
+              <label for="auditEmail">Email <span aria-hidden="true">*</span></label>
               <input
                 id="auditEmail"
                 name="email"
@@ -373,7 +373,7 @@
                 type="url"
                 inputmode="url"
                 autocomplete="url"
-                placeholder="https://yourcompany.com"
+                placeholder="yourcompany.com"
                 enterkeyhint="next"
                 required
                 data-error="auditUrlError"
@@ -393,9 +393,12 @@
             </div>
 
             <button type="submit" class="btn btn-primary btn-full">
-              Request My Free Report &rarr;
+              Request My Free Report
             </button>
 
+            <p class="form-footnote">
+              <a href="../privacy/">Privacy Policy</a>
+            </p>
             <p style="margin:1.25rem 0 0; font-size:0.875rem; color:var(--mute-2); text-align:center;">
               Prefer a quick conversation first?
               <a href="https://calendar.app.google/w92oda354qmZFzJM7" target="_blank" rel="noopener noreferrer" style="color:var(--ink); text-underline-offset:0.2em;">Book a 20-minute intro call &rarr;</a>
@@ -479,6 +482,6 @@
   </footer>
 
   <script src="../assets/analytics.js" defer></script>
-  <script src="../assets/main.js" defer></script>
+  <script src="../assets/main.js?v=20261201-report" defer></script>
 </body>
 </html>

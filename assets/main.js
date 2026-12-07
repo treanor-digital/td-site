@@ -364,12 +364,27 @@
         }
       });
 
+      const normalizeWebsiteUrl = (el) => {
+        if (!el || (el.name !== 'websiteUrl' && el.getAttribute('inputmode') !== 'url' && el.type !== 'url')) return;
+        const raw = el.value.trim();
+        if (!raw) {
+          el.value = '';
+          return;
+        }
+        if (!/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(raw)) {
+          el.value = `https://${raw}`;
+        } else {
+          el.value = raw;
+        }
+      };
+
       form.addEventListener(
         'blur',
         (e) => {
           const el = e.target;
           if (!el.matches?.('input[data-error], textarea[data-error], select[data-error]')) return;
           if (touched.has(el)) {
+            normalizeWebsiteUrl(el);
             syncAria(el, { announce: true, forceShow: !el.validity.valid });
           }
         },
@@ -389,6 +404,8 @@
 
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
+
+        fields.forEach((el) => normalizeWebsiteUrl(el));
 
         let firstInvalid = null;
         fields.forEach((el) => {
@@ -540,4 +557,81 @@
       }
     }
   }
+})();
+
+/* ==========================================================================
+   Services typographic index
+   Desktop (>= 48rem): hover or focus on a service name link makes it active
+   and shows its detail in the pinned panel. Click and Enter follow the link.
+   Mobile: a separate disclosure button opens an accordion; the Explore link
+   in the opened panel goes to the detail page.
+   ========================================================================== */
+(() => {
+  const root = document.querySelector('[data-svc-index]');
+  if (!root) return;
+
+  const entries = Array.from(root.querySelectorAll('.svc-item'))
+    .map((item) => ({
+      item,
+      link: item.querySelector('.svc-name-link'),
+      toggle: item.querySelector('.svc-toggle'),
+      detail: item.querySelector('.svc-detail'),
+    }))
+    .filter(({ link, toggle, detail }) => link && toggle && detail);
+  if (!entries.length) return;
+
+  const desktopQuery = window.matchMedia('(min-width: 48rem)');
+  let activeIndex = 0;
+
+  const setActive = (index) => {
+    activeIndex = index;
+    entries.forEach(({ item, toggle, detail }, i) => {
+      const isActive = i === index;
+      item.classList.toggle('is-active', isActive);
+      detail.hidden = !isActive;
+      toggle.setAttribute('aria-expanded', 'false');
+    });
+  };
+
+  const setOpen = (index, open) => {
+    const { item, toggle, detail } = entries[index];
+    item.classList.toggle('is-active', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    detail.hidden = !open;
+  };
+
+  const applyMode = () => {
+    if (desktopQuery.matches) {
+      setActive(activeIndex);
+    } else {
+      entries.forEach((_, i) => setOpen(i, false));
+    }
+  };
+
+  entries.forEach(({ link, toggle, detail }, i) => {
+    link.addEventListener('pointerenter', (event) => {
+      if (!desktopQuery.matches || event.pointerType === 'touch' || i === activeIndex) return;
+      // Keep the panel put while keyboard focus sits inside it.
+      if (entries[activeIndex].detail.contains(document.activeElement)) return;
+      setActive(i);
+    });
+
+    link.addEventListener('focus', () => {
+      if (desktopQuery.matches && i !== activeIndex) setActive(i);
+    });
+
+    toggle.addEventListener('click', () => {
+      if (desktopQuery.matches) return;
+      setOpen(i, toggle.getAttribute('aria-expanded') !== 'true');
+    });
+  });
+
+  if (typeof desktopQuery.addEventListener === 'function') {
+    desktopQuery.addEventListener('change', applyMode);
+  } else if (typeof desktopQuery.addListener === 'function') {
+    desktopQuery.addListener(applyMode);
+  }
+
+  root.classList.add('is-enhanced');
+  applyMode();
 })();

@@ -31,7 +31,7 @@
   <!-- Self-Hosted Hero Font Preload -->
   <link rel="preload" href="./assets/fonts/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin />
 
-  <link rel="stylesheet" href="./assets/style.css" />
+  <link rel="stylesheet" href="./assets/style.css?v=20261201-footer1" />
 
   <!-- Structured Data: Linked @graph (WebSite + Organization + Person + WebPage) -->
   <script type="application/ld+json">
@@ -279,8 +279,8 @@
     <!-- 01 · HERO (EXTENDED FULL-BLEED PHOTO) -->
     <section id="top" class="band-noir hero hero-td">
       <picture class="hero-media">
-        <source type="image/webp" srcset="./assets/images/_preview/hero-superhero-preview-1200.webp 1200w, ./assets/images/_preview/hero-superhero-preview-2400.webp 2400w" sizes="100vw" />
-        <img src="./assets/images/_preview/hero-superhero-preview-1200.jpg" alt="" width="1200" height="801" fetchpriority="high" decoding="async" />
+        <source type="image/webp" srcset="./assets/images/hero-superhero-1200.webp 1200w, ./assets/images/hero-superhero-2400.webp 2400w" sizes="100vw" />
+        <img src="./assets/images/hero-superhero-1200.jpg" alt="" width="1200" height="801" fetchpriority="high" decoding="async" />
       </picture>
 
       <div class="container hero-content">
@@ -301,9 +301,6 @@
           <p class="lead hero-lead">
             Treanor Digital levels the playing field with full-service digital marketing, web development, and practical AI under one roof, with one senior partner from first call to results.
           </p>
-          <div class="hero-aside">
-            <span class="photo-credit">Photo: Paul Hanaoka on Unsplash</span>
-          </div>
         </div>
       </div>
     </section>
@@ -324,56 +321,111 @@
       </div>
     </section>
 
-    <!-- 02 · SERVICES -->
+    <!-- 02 · SERVICES (typographic index: hover/focus panel on desktop, accordion on mobile) -->
     <section id="services" class="band-chalk section">
       <div class="container">
-        <div class="display-header reveal-item">
-          <p class="display-word" aria-hidden="true">Services</p>
-          <div class="display-aside">
-            <p class="eyebrow">What I Do</p>
+        <div class="svc-index" data-svc-index>
+          <div class="svc-intro">
             <h2>Strategy backed by <em>working code.</em></h2>
             <p class="lead">
               Four connected practice areas led directly by one builder. Bring me in for a single focused build, or connect AI, marketing, web, and mobile under one accountable roof.
             </p>
           </div>
-        </div>
 
-        <div class="service-rows">
-          <article class="service-row reveal-item">
-            <span class="row-square row-square-blue" aria-hidden="true"></span>
-            <h3><a href="./services/ai-consulting/">AI Strategy &amp; Implementation</a></h3>
-            <div class="row-body">
-              <p class="service-desc">Audits, custom Claude and language-model tools, automation and team training. AI-native, not AI-obsessed.</p>
+          <div class="svc-list">
+            <div class="svc-item" data-accent="blue">
+              <h3 class="svc-heading">
+                <a class="svc-trigger svc-name-link" href="./services/ai-consulting/" id="svc-name-ai">
+                  <span class="svc-square" aria-hidden="true"></span>
+                  <span class="svc-name" id="svc-label-ai">AI Strategy &amp; Implementation</span>
+                </a>
+                <button type="button" class="svc-trigger svc-toggle" id="svc-toggle-ai" aria-expanded="false" aria-controls="svc-detail-ai" aria-labelledby="svc-label-ai">
+                  <span class="svc-square" aria-hidden="true"></span>
+                  <span class="svc-name">AI Strategy &amp; Implementation</span>
+                </button>
+              </h3>
+              <div class="svc-detail" id="svc-detail-ai" role="region" aria-labelledby="svc-label-ai">
+                <p class="service-desc">Audits, custom Claude and language-model tools, automation and team training. AI-native, not AI-obsessed.</p>
+                <ul class="svc-caps">
+                  <li>AI Opportunity &amp; Workflow Audits</li>
+                  <li>Custom Claude &amp; Language-Model Internal Tools</li>
+                  <li>Sentiment &amp; Competitive Intelligence Pipelines</li>
+                  <li>Team Enablement &amp; Usage Guardrails</li>
+                </ul>
+                <a href="./services/ai-consulting/" class="link-cta svc-link">Explore AI Consulting</a>
+              </div>
             </div>
-            <a href="./services/ai-consulting/" class="link-cta row-link">Explore AI Consulting &rarr;</a>
-          </article>
 
-          <article class="service-row reveal-item">
-            <span class="row-square row-square-yellow" aria-hidden="true"></span>
-            <h3><a href="./services/digital-marketing/">Digital Marketing &amp; Brand Intelligence</a></h3>
-            <div class="row-body">
-              <p class="service-desc">Acquisition, SEO, AEO and GEO programs, and reporting that shows what's working and where to invest next.</p>
+            <div class="svc-item" data-accent="yellow">
+              <h3 class="svc-heading">
+                <a class="svc-trigger svc-name-link" href="./services/digital-marketing/" id="svc-name-marketing">
+                  <span class="svc-square" aria-hidden="true"></span>
+                  <span class="svc-name" id="svc-label-marketing">Digital Marketing &amp; Brand Intelligence</span>
+                </a>
+                <button type="button" class="svc-trigger svc-toggle" id="svc-toggle-marketing" aria-expanded="false" aria-controls="svc-detail-marketing" aria-labelledby="svc-label-marketing">
+                  <span class="svc-square" aria-hidden="true"></span>
+                  <span class="svc-name">Digital Marketing &amp; Brand Intelligence</span>
+                </button>
+              </h3>
+              <div class="svc-detail" id="svc-detail-marketing" role="region" aria-labelledby="svc-label-marketing">
+                <p class="service-desc">Acquisition, SEO, AEO and GEO programs, and reporting that shows what's working and where to invest next.</p>
+                <ul class="svc-caps">
+                  <li>SEO, AEO &amp; GEO Programs</li>
+                  <li>Web Strategy, UX &amp; Conversion</li>
+                  <li>Paid Acquisition &amp; Email Lifecycle</li>
+                  <li>Brand Health &amp; Competitive Reporting</li>
+                </ul>
+                <a href="./services/digital-marketing/" class="link-cta svc-link">Explore Marketing &amp; SEO/AEO/GEO</a>
+              </div>
             </div>
-            <a href="./services/digital-marketing/" class="link-cta row-link">Explore Marketing &amp; SEO/AEO/GEO &rarr;</a>
-          </article>
 
-          <article class="service-row reveal-item">
-            <span class="row-square row-square-green" aria-hidden="true"></span>
-            <h3><a href="./services/ios-app-development/">Mobile App Development</a></h3>
-            <div class="row-body">
-              <p class="service-desc">Native SwiftUI apps, StoreKit 2 purchases and offline-ready data, from architecture to App Store.</p>
+            <div class="svc-item" data-accent="green">
+              <h3 class="svc-heading">
+                <a class="svc-trigger svc-name-link" href="./services/ios-app-development/" id="svc-name-ios">
+                  <span class="svc-square" aria-hidden="true"></span>
+                  <span class="svc-name" id="svc-label-ios">Mobile App Development</span>
+                </a>
+                <button type="button" class="svc-trigger svc-toggle" id="svc-toggle-ios" aria-expanded="false" aria-controls="svc-detail-ios" aria-labelledby="svc-label-ios">
+                  <span class="svc-square" aria-hidden="true"></span>
+                  <span class="svc-name">Mobile App Development</span>
+                </button>
+              </h3>
+              <div class="svc-detail" id="svc-detail-ios" role="region" aria-labelledby="svc-label-ios">
+                <p class="service-desc">Native SwiftUI apps, StoreKit 2 purchases and offline-ready data, from architecture to App Store.</p>
+                <ul class="svc-caps">
+                  <li>Native Swift &amp; SwiftUI Applications</li>
+                  <li>Offline-Capable Local Storage</li>
+                  <li>StoreKit 2 Purchases &amp; Entitlements</li>
+                  <li>App Store Readiness &amp; Support Infrastructure</li>
+                </ul>
+                <a href="./services/ios-app-development/" class="link-cta svc-link">Explore iOS Development</a>
+              </div>
             </div>
-            <a href="./services/ios-app-development/" class="link-cta row-link">Explore iOS Development &rarr;</a>
-          </article>
 
-          <article class="service-row reveal-item">
-            <span class="row-square row-square-ink" aria-hidden="true"></span>
-            <h3><a href="./services/web-technology-consulting/">Web &amp; Technology Consulting</a></h3>
-            <div class="row-body">
-              <p class="service-desc">Websites, AEM and CMS architecture, stack integrations and dev team leadership.</p>
+            <div class="svc-item" data-accent="ink">
+              <h3 class="svc-heading">
+                <a class="svc-trigger svc-name-link" href="./services/web-technology-consulting/" id="svc-name-web">
+                  <span class="svc-square" aria-hidden="true"></span>
+                  <span class="svc-name" id="svc-label-web">Web &amp; Technology Consulting</span>
+                </a>
+                <button type="button" class="svc-trigger svc-toggle" id="svc-toggle-web" aria-expanded="false" aria-controls="svc-detail-web" aria-labelledby="svc-label-web">
+                  <span class="svc-square" aria-hidden="true"></span>
+                  <span class="svc-name">Web &amp; Technology Consulting</span>
+                </button>
+              </h3>
+              <div class="svc-detail" id="svc-detail-web" role="region" aria-labelledby="svc-label-web">
+                <p class="service-desc">Websites, AEM and CMS architecture, stack integrations and dev team leadership.</p>
+                <ul class="svc-caps">
+                  <li>Websites &amp; Custom Web Applications</li>
+                  <li>Adobe Experience Manager (AEM) &amp; CMS Architecture</li>
+                  <li>Marketing Stack Audits &amp; Integrations</li>
+                  <li>LMS Setup &amp; Training Programs</li>
+                  <li>Technical Advisory &amp; Dev Team Leadership</li>
+                </ul>
+                <a href="./services/web-technology-consulting/" class="link-cta svc-link">Explore Web &amp; Tech Consulting</a>
+              </div>
             </div>
-            <a href="./services/web-technology-consulting/" class="link-cta row-link">Explore Web &amp; Tech Consulting &rarr;</a>
-          </article>
+          </div>
         </div>
       </div>
     </section>
@@ -478,85 +530,142 @@
     <!-- FREE REPORT · SIGNATURE MOMENT -->
     <section id="report" class="band-noir section report-band" aria-labelledby="report-heading">
       <div class="container">
-        <div class="report-stage">
-          <div class="report-card">
-            <div class="report-card-label">Preview · AI search answer</div>
-            <p class="report-card-q">&ldquo;Who can help a small business show up in AI search?&rdquo;</p>
-            <p class="report-card-a">Is your business in the answer? The report shows how ChatGPT, Perplexity and Google describe you today, and what to fix.</p>
+        <h2 id="report-heading" class="report-title">
+          <span class="report-word">Free</span>
+          <span class="report-word">Report</span>
+        </h2>
+        <p class="report-lead">A review of your site's design, copy and SEO alongside AI search visibility, with prioritized written findings you keep either way. No mailing lists.</p>
+
+        <div id="homeAuditSuccess" class="form-success" role="status" aria-live="polite" tabindex="-1" hidden>
+          <h3>Report request received.</h3>
+          <p>
+            Thank you for sending your site over. I will confirm by email within one business day and deliver your written Site &amp; AI Search Report within five business days.
+          </p>
+          <button type="button" id="homeAuditReset" class="btn btn-secondary">Submit Another Site</button>
+        </div>
+
+        <form
+          id="homeAuditForm"
+          name="audit-request"
+          method="POST"
+          action="/seo-aeo-geo-audit/"
+          data-netlify="true"
+          netlify-honeypot="bot-field"
+          data-td-form
+          data-success-id="homeAuditSuccess"
+          data-reset-id="homeAuditReset"
+          aria-labelledby="report-heading"
+          novalidate
+        >
+          <input type="hidden" name="form-name" value="audit-request" />
+          <input type="hidden" name="notes" value="" />
+          <div class="visually-hidden" aria-hidden="true">
+            <label for="homeAuditBotField">Leave this field empty</label>
+            <input id="homeAuditBotField" name="bot-field" tabindex="-1" autocomplete="off" />
           </div>
 
-          <div class="report-right">
-            <p class="eyebrow report-eyebrow">Free · 5 Business Days</p>
-            <h2 id="report-heading" class="report-title">
-              <span class="report-word report-word-left">Free</span>
-              <span class="report-word report-word-right">Report</span>
-            </h2>
-            <div class="report-copy">
-              <p class="report-lead">A review of your site's design, copy and SEO alongside AI search visibility, with prioritized written findings you keep either way.</p>
-              <a href="./seo-aeo-geo-audit/" class="btn btn-primary">Request Your Free Report</a>
+          <div class="report-form-grid">
+            <div class="report-field">
+              <label for="homeAuditName">Full Name <span aria-hidden="true">*</span></label>
+              <input
+                id="homeAuditName"
+                name="fullName"
+                type="text"
+                autocomplete="name"
+                enterkeyhint="next"
+                required
+                data-error="homeAuditNameError"
+              />
+              <span id="homeAuditNameError" class="field-error">Please enter your name.</span>
+            </div>
+
+            <div class="report-field">
+              <label for="homeAuditEmail">Email <span aria-hidden="true">*</span></label>
+              <input
+                id="homeAuditEmail"
+                name="email"
+                type="email"
+                autocomplete="email"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+                enterkeyhint="next"
+                required
+                data-error="homeAuditEmailError"
+              />
+              <span id="homeAuditEmailError" class="field-error">Please enter a valid email address.</span>
+            </div>
+
+            <div class="report-field">
+              <label for="homeAuditUrl">Website URL <span aria-hidden="true">*</span></label>
+              <input
+                id="homeAuditUrl"
+                name="websiteUrl"
+                type="url"
+                inputmode="url"
+                autocomplete="url"
+                placeholder="yourcompany.com"
+                enterkeyhint="send"
+                required
+                data-error="homeAuditUrlError"
+              />
+              <span id="homeAuditUrlError" class="field-error">Please enter your website URL (for example, https://yourcompany.com).</span>
+            </div>
+
+            <div class="report-submit">
+              <button type="submit" class="btn btn-primary">Request Your Free Report</button>
             </div>
           </div>
-        </div>
+
+          <p class="report-links">
+            <a href="./seo-aeo-geo-audit/sample/">Preview a Sample Report</a>
+            <a href="./privacy/">Privacy Policy</a>
+          </p>
+        </form>
       </div>
     </section>
 
     <!-- 04 · HOW I WORK (ENGAGEMENT MODELS) -->
-    <section id="how-we-work" class="band-chalk section">
+    <section id="how-we-work" class="band-chalk section" aria-labelledby="how-heading">
       <div class="container">
-        <div class="section-header reveal-item">
+        <div class="section-header">
           <div>
-            <p class="eyebrow">How I Work</p>
-            <h2>Start with clarity. <em>Scale when it earns it.</em></h2>
+            <h2 id="how-heading">Start with clarity. <em>Scale when it earns it.</em></h2>
           </div>
           <p class="lead">
             Digital marketing consulting for small businesses without an in-house team. Websites, AI, and SEO, AEO and GEO are how the work gets done. Start small, with clear scope, published starting prices, and no long-term lock-in.
           </p>
         </div>
 
-        <div class="cards-3">
-          <article class="service-card reveal-item">
-            <div class="engagement-top">
-              <span class="engagement-tag engagement-tag-blue">Free · 5 Business Days</span>
+        <div class="offer-list">
+          <article class="offer-row">
+            <div class="offer-head">
+              <h3 class="offer-name">Focused Build Sprint</h3>
+              <p class="offer-price">From $1,500</p>
             </div>
-            <h3>Free Site &amp; AI Search Report</h3>
-            <p class="service-desc">Real evidence before you spend a dollar: design, copy, SEO, AEO and GEO, delivered in five business days.</p>
-            <a href="./seo-aeo-geo-audit/" class="link-cta engagement-cta">
-              Request Your Free Report &rarr;
-            </a>
+            <p class="offer-meta">Scoped delivery</p>
+            <p class="offer-desc">A Site &amp; Growth Audit, a website, or an AI integration sprint. Fixed quote before work begins, a hands-on build by Kevin, and full ownership of the code.</p>
+            <a href="#contact" class="link-cta" data-select-service="svc-sprint">Scope a Build Sprint</a>
           </article>
 
-          <article class="service-card reveal-item">
-            <div class="engagement-top">
-              <span class="engagement-tag engagement-tag-yellow">Scoped Delivery · From $1,500</span>
+          <article class="offer-row">
+            <div class="offer-head">
+              <h3 class="offer-name">Marketing Partner</h3>
+              <p class="offer-price">From $1,500/mo</p>
             </div>
-            <h3>Focused Build Sprint</h3>
-            <p class="service-desc">A Site &amp; Growth Audit, a website, or an AI integration sprint. Fixed quote before work begins, a hands-on build by Kevin, and full ownership of the code.</p>
-            <a href="#contact" class="link-cta engagement-cta" data-select-service="svc-sprint">
-              Scope a Build Sprint &rarr;
-            </a>
-          </article>
-
-          <article class="service-card reveal-item">
-            <div class="engagement-top">
-              <span class="engagement-tag engagement-tag-green">Month to Month · From $1,500/mo</span>
-            </div>
-            <h3>Marketing Partner (monthly)</h3>
-            <p class="service-desc">SEO plus GEO and AEO, light website updates, and a monthly priorities review, about 8 to 12 hours a month. Cancel anytime.</p>
-            <a href="#contact" class="link-cta engagement-cta" data-select-service="svc-advisory">
-              Discuss Ongoing Support &rarr;
-            </a>
+            <p class="offer-meta">Month to month</p>
+            <p class="offer-desc">SEO plus GEO and AEO, light website updates, and a monthly priorities review, about 8 to 12 hours a month. Cancel anytime.</p>
+            <a href="#contact" class="link-cta" data-select-service="svc-advisory">Discuss Ongoing Support</a>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 05 · ABOUT / PRINCIPAL (ATELIER NOIR SHOWCASE BAND) -->
-    <section id="about" class="band-noir section noir-showcase">
+    <section id="about" class="band-noir section noir-showcase" aria-labelledby="about-heading">
       <div class="container">
         <div class="about-layout">
-          <div class="reveal-item">
-            <p class="eyebrow">Principal-Led Practice</p>
-            <h2>One person, from first call <em>to final commit.</em></h2>
+          <div>
+            <h2 id="about-heading">One person, from first call <em>to final commit.</em></h2>
             <div class="about-copy">
               <p>
                 Treanor Digital is <strong class="about-principal">Kevin Treanor</strong>, working remotely with small businesses across the United States. I have spent 30 years in digital, 20 of them in Detroit automotive, leading marketing strategy, shipping production software, and building reporting platforms.
@@ -566,87 +675,72 @@
               </p>
             </div>
             <div class="about-actions">
-              <a href="./about/" class="link-cta">Read Kevin's Full Background &rarr;</a>
+              <a href="./about/" class="link-cta">Read Kevin's Full Background</a>
             </div>
           </div>
 
+          <!-- Interim Detroit skyline: full-bleed on the right, fading left
+               into the ink (noir-showcase treatment). -->
           <figure class="about-figure">
             <picture>
               <source type="image/webp" srcset="./assets/images/detroit-skyline-night-800.webp 800w, ./assets/images/detroit-skyline-night-1600.webp 1600w" sizes="(min-width: 62rem) 62vw, 100vw" />
               <img src="./assets/images/detroit-skyline-night-1600.jpg" alt="The Detroit skyline illuminated at night along the Detroit River" width="1600" height="1040" loading="lazy" decoding="async" />
             </picture>
-            <figcaption>Photo: William Duggan on Unsplash</figcaption>
           </figure>
         </div>
       </div>
     </section>
 
     <!-- 06 · CONTACT (DIRECT PATHWAYS) -->
-    <section id="contact" class="band-chalk section">
+    <section id="contact" class="band-chalk section" aria-labelledby="contact-heading">
       <div class="container split-layout">
-        <div class="reveal-item">
-          <p class="eyebrow">Contact</p>
-          <h2>Tell me what you're <em>working on.</em></h2>
+        <div>
+          <h2 id="contact-heading">Tell me what you're <em>working on.</em></h2>
           <p class="lead">
             No contact-form black holes or sales queues. Pick whichever way is easiest for you, and I will reply personally within one business day.
           </p>
-
-          <div class="btn-row" style="margin-block-start:1.75rem;">
+          <div class="btn-row">
             <a href="https://calendar.app.google/w92oda354qmZFzJM7" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-              Book a 20-minute call &nearr;
+              Book a 20-minute call
             </a>
           </div>
-
-          <address class="contact-locations" style="margin-block-start:1.75rem;">
-            Monroe, MI 48162 · Serving U.S. clients remotely (Eastern Time)
+          <address class="contact-locations">
+            Monroe, MI 48162. Serving U.S. clients remotely (Eastern Time)
           </address>
         </div>
 
-        <div class="contact-channels reveal-item">
+        <div class="contact-channels">
           <ul class="channel-list" role="list">
             <li class="channel-row">
               <div class="channel-copy">
-                <span class="channel-label channel-label-signal">Zero commitment · 5 business days</span>
-                <a href="./seo-aeo-geo-audit/" class="channel-title">Free Site &amp; AI Search Report</a>
-                <p class="channel-desc">Written review of your site, SEO, and AI visibility you keep either way.</p>
-              </div>
-              <div class="channel-actions">
-                <a href="./seo-aeo-geo-audit/" class="channel-pill">Request report &rarr;</a>
-              </div>
-            </li>
-
-            <li class="channel-row">
-              <div class="channel-copy">
-                <span class="channel-label channel-label-blue">Direct email</span>
+                <p class="channel-label">Direct email</p>
                 <a href="mailto:kevin.treanor@treanordigital.com?subject=Working%20with%20Treanor%20Digital" class="channel-title">kevin.treanor@treanordigital.com</a>
                 <p class="channel-desc">Best for project details, site links, or quick questions.</p>
               </div>
               <div class="channel-actions">
-                <button type="button" class="channel-pill" data-copy-text="kevin.treanor@treanordigital.com">Copy</button>
-                <a href="mailto:kevin.treanor@treanordigital.com?subject=Working%20with%20Treanor%20Digital" class="channel-link">Email &nearr;</a>
+                <button type="button" class="link-cta" data-copy-text="kevin.treanor@treanordigital.com">Copy</button>
+                <a href="mailto:kevin.treanor@treanordigital.com?subject=Working%20with%20Treanor%20Digital" class="link-cta">Email</a>
               </div>
             </li>
-
             <li class="channel-row">
               <div class="channel-copy">
-                <span class="channel-label channel-label-yellow">Phone or text</span>
+                <p class="channel-label">Phone or text</p>
                 <a href="tel:+17347312864" class="channel-title">734.731.2864</a>
                 <p class="channel-desc">Call directly or send a quick text during Eastern Time business hours.</p>
               </div>
               <div class="channel-actions">
-                <a href="tel:+17347312864" class="channel-pill">Call</a>
-                <a href="sms:+17347312864" class="channel-link">Text</a>
+                <a href="tel:+17347312864" class="link-cta">Call</a>
+                <a href="sms:+17347312864" class="link-cta">Text</a>
               </div>
             </li>
-
             <li class="channel-row">
               <div class="channel-copy">
-                <span class="channel-label channel-label-green">Direct message</span>
+                <p class="channel-label">Direct message</p>
                 <a href="https://www.linkedin.com/in/kevin-m-treanor/" target="_blank" rel="noopener noreferrer me" class="channel-title">LinkedIn</a>
                 <p class="channel-desc">Connect or send a message directly on LinkedIn.</p>
               </div>
               <div class="channel-actions">
-                <a href="https://www.linkedin.com/in/kevin-m-treanor/" target="_blank" rel="noopener noreferrer me" class="channel-pill">Profile &nearr;</a>
+                <a href="https://www.linkedin.com/in/kevin-m-treanor/" target="_blank" rel="noopener noreferrer me" class="link-cta">Profile</a>
               </div>
             </li>
           </ul>
@@ -654,13 +748,14 @@
         </div>
       </div>
     </section>
+
   </main>
 
   <footer class="td-footer band-noir site-footer">
     <picture class="td-footer__art td-footer__photo" aria-hidden="true">
-      <source type="image/avif" srcset="./assets/images/_preview/footer-photo-preview.avif" />
+      <source type="image/avif" srcset="./assets/images/footer-photo-2400.avif" />
       <img
-        src="./assets/images/_preview/footer-photo-preview-1400.jpg"
+        src="./assets/images/footer-photo-1400.jpg"
         alt=""
         width="1400"
         height="788"
@@ -675,10 +770,7 @@
         <p class="lead td-footer__sub">
           I want to put my experience and skills to work for what you're building. Let's write the next chapter together.
         </p>
-        <a href="./seo-aeo-geo-audit/" class="link-cta td-footer__cta">
-          <span>Get your free Site &amp; AI Search Report</span>
-          <span class="td-footer__cta-arrow" aria-hidden="true">&rarr;</span>
-        </a>
+        <a href="./seo-aeo-geo-audit/" class="link-cta td-footer__cta">Get your free Site &amp; AI Search Report</a>
       </div>
 
       <div class="td-footer__bottom">
@@ -725,6 +817,6 @@
   </footer>
 
   <script src="./assets/analytics.js" defer></script>
-  <script src="./assets/main.js" defer></script>
+  <script src="./assets/main.js?v=20261201-footer1" defer></script>
 </body>
 </html>
