@@ -113,6 +113,47 @@
   to = "/privacy/"
   status = 301
 
+# Alternate Terms paths → canonical /terms/
+[[redirects]]
+  from = "/terms-of-use/*"
+  to = "/terms/"
+  status = 301
+
+[[redirects]]
+  from = "/terms-of-use"
+  to = "/terms/"
+  status = 301
+
+[[redirects]]
+  from = "/terms-of-service/*"
+  to = "/terms/"
+  status = 301
+
+[[redirects]]
+  from = "/terms-of-service"
+  to = "/terms/"
+  status = 301
+
+[[redirects]]
+  from = "/tos/*"
+  to = "/terms/"
+  status = 301
+
+[[redirects]]
+  from = "/tos"
+  to = "/terms/"
+  status = 301
+
+[[redirects]]
+  from = "/legal/terms/*"
+  to = "/terms/"
+  status = 301
+
+[[redirects]]
+  from = "/legal/terms"
+  to = "/terms/"
+  status = 301
+
 [[redirects]]
   from = "/blog/*"
   to = "/perspectives/"
