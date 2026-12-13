@@ -292,9 +292,10 @@
           submitError.tabIndex = -1;
           (submitBtn?.parentElement || form).appendChild(submitError);
         }
+        const fallbackEmail = form.dataset.fallbackEmail || 'kevin.treanor@treanordigital.com';
         submitError.innerHTML =
           'Something went wrong and your message was not sent. Please email ' +
-          '<a href="mailto:kevin.treanor@treanordigital.com">kevin.treanor@treanordigital.com</a>.';
+          '<a href="mailto:' + fallbackEmail + '">' + fallbackEmail + '</a>.';
         submitError.hidden = false;
         submitError.focus();
       };
