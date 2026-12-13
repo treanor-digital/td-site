@@ -20,8 +20,8 @@
 
 ## Mobile applications (in development)
 
-- [ASE A-Series Certification Prep (iOS)](https://www.treanordigital.com/apps/ase-prep/): Native SwiftUI iOS study suite in development (coming to iPhone) for automotive technicians preparing for ASE A1 through A9 certification exams, with timed mock exams modeled on official question counts and time limits, offline shop references, and StoreKit 2 one-time unlocks.
-- [ASE Prep App Support & FAQ](https://www.treanordigital.com/apps/ase-prep/#support): Direct developer support and StoreKit purchase restoration guidance.
+- [Wrench Pass (iOS)](https://www.treanordigital.com/apps/wrench-pass/): Native SwiftUI iOS study suite in development (coming to iPhone) for automotive technicians preparing for ASE A1 through A9 certification exams, with timed mock exams modeled on official question counts and time limits, offline shop references, and StoreKit 2 one-time unlocks.
+- [Wrench Pass Support & FAQ](https://www.treanordigital.com/apps/wrench-pass/#support): Direct developer support and StoreKit purchase restoration guidance.
 
 ## Perspectives
 

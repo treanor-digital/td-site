@@ -3096,7 +3096,7 @@ a.svc-name-link:visited {
   }
 }
 
-/* 6 · ASE Prep opposing iPhone frame depth */
+/* 6 · Wrench Pass opposing iPhone frame depth */
 @keyframes plx-phone-up {
   from {
     transform: translate3d(0, calc(30px * var(--plx-scale)), 0);
@@ -3245,7 +3245,7 @@ main {
       animation-range: entry 14% entry 96%;
     }
 
-    /* 6 · ASE Prep opposing iPhone depth */
+    /* 6 · Wrench Pass opposing iPhone depth */
     .app-phone-duo {
       view-timeline: --phones-tl block;
     }
@@ -3897,7 +3897,7 @@ main {
   margin-block-end: 0;
 }
 
-/* App showcase (ASE Prep) */
+/* App showcase (Wrench Pass) */
 .app-hero-grid {
   display: grid;
   grid-template-columns: 1fr;
