@@ -4146,6 +4146,10 @@ main {
   }
 
   .data-table caption {
+    /* A block-level table keeps caption as table-caption, which shrinks
+       to a narrow min-content column. Stretch it to the stacked cards. */
+    display: block;
+    inline-size: 100%;
     border: 1px solid var(--line-light);
     border-radius: 8px;
     margin-block-end: 1rem;
@@ -5226,6 +5230,14 @@ main {
 
 .site-nav {
   margin-inline-start: auto;
+}
+
+/* Under 64rem the inline links are hidden, so this nav is an empty flex
+   item. It still consumes a header gap and pushes Menu off a 375px view. */
+@media (max-width: 63.99rem) {
+  .site-header .site-nav {
+    display: none;
+  }
 }
 
 .nav-inline {
